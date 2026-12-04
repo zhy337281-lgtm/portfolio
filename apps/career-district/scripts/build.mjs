@@ -1,0 +1,12 @@
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const assets={};for(const name of ['index.html','app.js','engine.js','style.css'])assets['/'+name]=await readFile(path.join(root,'web',name),'utf8');
+const engine=assets['/engine.js'].replaceAll('export ','');
+const ai=(await readFile(path.join(root,'ai.mjs'),'utf8')).replace(/^import .*?;\n/,'').replace('export async function aiRoute','async function aiRoute');
+const worker=engine+'\n'+ai+'\nconst assets='+JSON.stringify(assets)+';\n'+`export default {async fetch(request,env){const url=new URL(request.url);if(url.pathname.startsWith('/api/')){const origin=request.headers.get('Origin');if(origin&&origin!==url.origin)return new Response('Use the private game origin for AI requests.',{status:403});return aiRoute(request,env,request.headers.get('CF-Connecting-IP')||'owner');}const p=url.pathname==='/'||url.pathname==='/career/'?'/index.html':url.pathname;const content=assets[p];if(!content)return new Response('Not found',{status:404});return new Response(content,{headers:{'Content-Type':p.endsWith('.html')?'text/html; charset=utf-8':p.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'}});}};`;
+await mkdir(path.join(root,'worker'),{recursive:true});await writeFile(path.join(root,'worker/index.js'),worker);
+await mkdir(path.join(root,'dist/server'),{recursive:true});await mkdir(path.join(root,'dist/.openai'),{recursive:true});
+await writeFile(path.join(root,'dist/server/index.js'),worker);await writeFile(path.join(root,'dist/.openai/hosting.json'),await readFile(path.join(root,'.openai/hosting.json'),'utf8'));
+console.log('Built self-contained Worker and static game assets. No environment files are included.');
