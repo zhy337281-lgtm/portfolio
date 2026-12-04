@@ -19,3 +19,21 @@ menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')
 document.querySelectorAll('.nav-link').forEach(el=>el.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}});
 try{setLang(localStorage.getItem('portfolio-language')||'en');}catch{setLang('en');}
+
+// Keep navigation accessibility labels in sync with the selected language.
+const originalSetLang = setLang;
+setLang = function(lang) {
+ originalSetLang(lang);
+ const current = document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang;
+ const labels = {en:['Main navigation','Language','Toggle navigation'],zh:['主导航','语言','切换导航菜单'],ja:['メインナビゲーション','言語','メニューを切り替え']};
+ const values = labels[current] || labels.en;
+ document.querySelector('nav').setAttribute('aria-label',values[0]);
+ document.querySelector('.languages').setAttribute('aria-label',values[1]);
+ menu.setAttribute('aria-label',values[2]);
+};
+setLang(document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang);
+const desktop = window.matchMedia('(min-width: 701px)');
+desktop.addEventListener('change', () => {
+ links.classList.remove('open');
+ menu.setAttribute('aria-expanded','false');
+});
