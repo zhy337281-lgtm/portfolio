@@ -53,6 +53,7 @@ function keepJapanesePhrases(scope) {
 // Recalculate on viewport/font changes, not on language switches.
 function stabilizeHero() {
  const hero = document.querySelector('.hero-copy');
+ if (!hero) return;
  const selectors = ['.eyebrow','h1','.subtitle','.hero-description','.buttons'];
  const heights = selectors.map(() => 0);
  for (const lang of ['en','zh','ja']) {
