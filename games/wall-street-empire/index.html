@@ -1,0 +1,1893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1017">
+<title>Wall Street Empire V5</title>
+<style>:root{color-scheme:dark;--bg:#0b1017;--rail:#0e141e;--panel:#111a26;--raised:#152131;--line:#223043;--subline:#1c293a;--muted:#9aaabe;--dim:#788ba3;--text:#eaf1fa;--white:#f7faff;--green:#68e4ba;--dark-green:#07221c;--red:#ff889b;--amber:#efc17c;--blue:#8bb8f5;--space:24px;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;--mono:"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:14px/1.45 var(--sans)}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer;color:inherit;background:#172536;border:1px solid #2b3e54;border-radius:7px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-weight:600;transition:background .14s,border-color .14s}button:hover{background:#22354a;border-color:#526983}button:disabled{cursor:default;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}.primary{color:#09251e;background:var(--green);border-color:var(--green);font-weight:750}.primary:hover{background:#a1f2d6;border-color:#a1f2d6}.outline{background:transparent}.quiet{background:transparent;border-color:transparent;color:#a8bbd1}.link{background:transparent;border:0;color:var(--green);padding:2px 0;border-radius:2px;white-space:normal;text-align:left;justify-content:flex-start}.link:hover{background:transparent;color:#bdffe9}.danger{color:var(--red)}.small{padding:5px 8px;font-size:12px}.selected{background:#183831!important;color:var(--green)!important;border-color:#2b5e51!important}.skip{position:fixed;z-index:20;top:-100px;left:8px;background:var(--green);color:var(--dark-green);padding:8px}.skip:focus{top:8px}
+.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--rail);border-right:1px solid var(--line);height:100dvh;position:sticky;top:0;display:flex;flex-direction:column;padding:21px 13px 14px;overflow:auto}.brand{display:flex;align-items:center;gap:10px;margin:0 2px 27px;min-height:37px}.brand strong{display:block;font-size:14px;letter-spacing:-.23px;white-space:nowrap}.brand small,.eyebrow,.nav-label,.footer,.table th,.field label{font:650 10px var(--mono);letter-spacing:.1em}.brand small{color:var(--dim);display:block;margin-top:4px;font-size:8px;white-space:nowrap}.brand-mark{width:32px;height:33px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:7px 6px;background:#17392f;border:1px solid #265545;border-radius:9px}.brand-mark i{background:var(--green);width:4px;border-radius:1px}.brand-mark i:nth-child(1){height:7px}.brand-mark i:nth-child(2){height:12px}.brand-mark i:nth-child(3){height:17px}.nav-label{color:var(--dim);margin:15px 9px 6px;display:block}.nav-btn{width:100%;justify-content:flex-start;background:transparent;border:1px solid transparent;color:#adbbcd;font-size:13px;min-height:37px;padding:7px 9px;margin-bottom:2px;gap:11px}.nav-btn.active{color:var(--green);background:#152f2a;border-color:#23483f}.nav-btn:hover{background:#1a2938}.nav-icon{width:17px;color:#91a8c3;text-align:center;font-family:var(--mono);font-size:15px}.active .nav-icon{color:var(--green)}.side-bottom{margin-top:auto;padding:12px 8px 4px}.profile{display:flex;align-items:center;gap:9px;padding-top:13px;border-top:1px solid var(--line)}.avatar{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#24334b;color:#cadaf1;font:700 11px var(--mono)}.profile small{display:block;color:var(--muted);font-size:11px}.terminal{min-width:0;display:flex;flex-direction:column}.topbar{height:65px;background:#0f1722;border-bottom:1px solid var(--line);padding:0 var(--space);display:flex;align-items:center;justify-content:space-between;gap:8px}.session,.actions,.row{display:flex;align-items:center;gap:10px}.row{flex-wrap:wrap}.session b,.session small{display:block}.session b{font:700 13px var(--mono)}.session small{color:var(--muted);margin-top:3px;font-size:11px}.active-dot{height:8px;width:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #193d35;flex:none;margin-right:5px}.tape{background:#101924;display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}.tape-cell{white-space:nowrap;flex:1;min-width:max-content;padding:11px 14px;font:650 11px var(--mono);border-right:1px solid var(--line);display:flex;align-items:center;gap:9px}.tape-cell:first-child{padding-left:var(--space)}.tape-label{color:var(--muted)}main{width:100%;max-width:1750px;margin:0 auto;flex:1;padding:26px var(--space) 30px;outline:none}.page-title{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:20px}.page-title p{margin:5px 0 0;color:var(--muted);font-size:13px}.eyebrow{color:var(--green);display:block;margin-bottom:8px}h1{font-size:clamp(25px,3.1vw,36px);line-height:1.1;letter-spacing:-.05em;margin:0;color:var(--white)}h2,h3,p{margin-top:0}h2{font-size:15px;line-height:1.25;letter-spacing:-.015em;margin-bottom:0}h3{font-size:14px;margin-bottom:8px}p{line-height:1.53}p:last-child{margin-bottom:0}.muted,.caption{color:var(--muted)}.caption{font-size:12px}.mono,.metric-value,.number{font-family:var(--mono);font-variant-numeric:tabular-nums}.up{color:var(--green)!important}.down{color:var(--red)!important}.amber{color:var(--amber)!important}.blue{color:var(--blue)!important}.tag{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;font:650 10px var(--mono);padding:4px 7px;border-radius:5px;color:var(--muted);background:#1c293a;border:1px solid #28384b}.tag.up{background:#15342e;border-color:#285547}.tag.amber{background:#332a20;border-color:#53432f}.tag.down{background:#30222d;border-color:#58303f}.tag.blue{background:#182a41;border-color:#2b4565}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;min-width:0;min-height:102px;position:relative;overflow:hidden}.metric-label{color:#a6b6ca;font:650 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.metric-value{font-size:clamp(17px,2vw,25px);font-weight:750;line-height:1.1;margin:10px 0 7px;white-space:nowrap;letter-spacing:-.055em;overflow:hidden;text-overflow:ellipsis}.metric-caption{color:var(--muted);font-size:11px;min-height:17px}.metric-glyph{position:absolute;right:12px;top:13px;color:var(--dim);font-size:12px}.two{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.even{grid-template-columns:repeat(2,minmax(0,1fr))}.market-layout{grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);align-items:start}.stack{display:grid;gap:14px;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.panel-head{min-height:53px;padding:11px 15px;border-bottom:1px solid var(--subline);display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head p{margin:4px 0 0;font-size:11px;color:var(--muted)}.panel-body{padding:14px 15px}.section-gap{margin-bottom:14px}.chart{width:100%;height:243px;display:block}.chart.tall{height:290px}.chart.small-chart{height:148px}.chart-wrap{position:relative;padding:10px 11px 0}.chart-tip{position:absolute;pointer-events:none;background:#1c2e43;border:1px solid #40546d;border-radius:6px;padding:5px 8px;font:11px var(--mono);white-space:nowrap;display:none;z-index:1}.chart-foot{display:flex;gap:13px;padding:4px 15px 12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.swatch{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:2px}.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.tabs button{font:650 11px var(--mono);padding:5px 7px;background:transparent;border-color:transparent;color:var(--muted)}.tabs button:hover{border-color:var(--line);color:var(--text)}.segmented{border:1px solid var(--line);border-radius:8px;padding:4px;background:#0d1520;margin-bottom:13px;display:inline-flex;gap:4px;max-width:100%;flex-wrap:wrap}.segmented button{font-size:12px;padding:6px 11px}
+.table-wrap{overflow:auto;max-width:100%;scrollbar-width:thin}.table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}.table th{color:var(--muted);text-align:right;background:#101925;font-size:9px}.table td,.table th{padding:10px 12px;border-bottom:1px solid var(--subline);text-align:right}.table tr:last-child td{border-bottom:0}.table td:first-child,.table th:first-child{text-align:left;padding-left:15px}.table td:last-child,.table th:last-child{padding-right:15px}.table tbody tr:hover td,.table tr.current td{background:#172638}.table tbody td:nth-last-child(n+2){font-variant-numeric:tabular-nums}.table .subcell{display:block;font-size:10px;color:var(--muted);margin-top:2px}.feed{margin:0;padding:0;list-style:none}.feed li{padding:11px 15px;border-bottom:1px solid var(--subline)}.feed li:last-child{border-bottom:0}.feed-top{display:flex;align-items:center;gap:8px;color:var(--dim);font:10px var(--mono);margin-bottom:4px}.feed b{font-size:12px;display:block}.feed p{font-size:11px;color:var(--muted);margin:3px 0 0}.empty{padding:18px 15px;color:var(--muted);font-size:12px}.list-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--subline);align-items:center}.list-row:last-child{border-bottom:0}.list-row span:first-child{color:var(--muted)}.kv{margin:0}.kv div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--subline)}.kv div:last-child{border-bottom:0}.kv dt{color:var(--muted);font-size:12px}.kv dd{margin:0;font:650 12px var(--mono);text-align:right}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{color:var(--muted);display:block}.field input,.field select,input.search{width:100%;min-width:0;background:#0b131e;color:var(--text);border:1px solid #304259;border-radius:6px;padding:8px 9px}.field input:disabled,.field select:disabled{opacity:.45}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.full{grid-column:1/-1}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.controls .search{width:min(178px,100%)}.help{background:#142333;border:1px solid #273b53;border-radius:8px;padding:10px 12px;color:#b8c9dc;font-size:12px}.help strong{color:var(--white)}.help summary{cursor:pointer;font-weight:650}.help details p{margin:7px 0 0}.btn-wide{width:100%;margin-top:10px}.ticket-quote{margin:10px 0;padding:8px 10px;border:1px solid var(--subline);border-radius:7px;background:#0e1722}.ticket-quote .kv div{padding:6px 0}.quote-price{font:750 28px var(--mono);letter-spacing:-.07em}.identity{display:flex;align-items:center;gap:10px}.symbol-icon{border:1px solid #325477;background:#1b2f48;color:#b2d2fc;padding:8px;border-radius:7px;font:700 11px var(--mono)}.flex-spread{display:flex;justify-content:space-between;align-items:center;gap:8px}.panel-actions{display:flex;flex-wrap:wrap;gap:6px}.progress{height:6px;background:#29384b;border-radius:20px;overflow:hidden;margin-top:7px}.progress span{display:block;background:var(--green);height:100%}.goal{padding:11px 0;border-bottom:1px solid var(--subline)}.goal:last-child{border-bottom:0}.goal small{color:var(--muted);display:block;margin-top:3px}.footer{display:flex;justify-content:space-between;gap:8px;padding:12px var(--space);border-top:1px solid var(--line);color:var(--dim);font-size:9px}.footer b{color:var(--green)}dialog{color:var(--text);background:var(--panel);border:1px solid #40536a;border-radius:13px;padding:0;width:min(570px,calc(100vw - 28px));max-height:calc(100vh - 30px)}dialog::backdrop{background:#05090fbd}.dialog-body{padding:16px}.dialog-foot{border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:flex-end;gap:8px}.notice,#notice{position:fixed;left:auto;right:20px;bottom:20px;z-index:9;background:#1a3432;border:1px solid #368474;color:#edfff9;padding:11px 14px;border-radius:8px;box-shadow:0 12px 36px #0006;max-width:min(460px,calc(100vw - 40px));display:none}#notice.show{display:block}#notice.error{background:#3c2633;border-color:#85495c}.save-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--subline)}.save-row:last-child{border-bottom:0}.save-row b,.save-row small{display:block}.save-row small{color:var(--muted);margin-top:4px}
+@media(max-width:1150px){.shell{grid-template-columns:187px minmax(0,1fr)}:root{--space:17px}.brand strong{font-size:13px}.tape-cell{padding:10px}.metric{padding:12px}.metric-glyph{display:none}.market-layout{grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr)}}
+@media(max-width:900px){.shell{grid-template-columns:57px minmax(0,1fr)}.sidebar{padding:13px 6px}.brand{justify-content:center;margin:0 0 16px}.brand div,.nav-copy,.nav-label,.profile div:not(.avatar){display:none}.nav-btn{justify-content:center;padding:7px}.nav-icon{font-size:16px}.side-bottom{padding:7px 4px}.profile{justify-content:center}.metric-value{font-size:20px}}
+@media(max-width:690px){:root{--space:11px}.topbar{height:58px}.topbar .quiet{display:none}.topbar button{padding:6px 7px;font-size:11px}.actions{gap:4px}.session small{font-size:9px}.session b{font-size:11px}.session{gap:3px}.active-dot{height:5px;width:5px;margin:0 4px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{min-height:82px}.two,.market-layout,.even{grid-template-columns:minmax(0,1fr);gap:10px}main{padding-top:17px}.page-title{align-items:flex-start;flex-direction:column}.footer span:last-child{display:none}.panel-head{padding:8px 11px}.table td,.table th{padding:8px 8px}.chart{height:205px}.save-row{grid-template-columns:1fr}.tape-cell{font-size:10px}.page-title p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workstation</a>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>Wall Street Empire</strong><small>CAPITAL MARKETS SIM</small></div></div>
+    <nav id="navigation" aria-label="Workstation"></nav>
+    <div class="side-bottom" id="profile"></div>
+  </aside>
+  <div class="terminal">
+    <header class="topbar"><div class="session"><span class="active-dot"></span><div><b id="session-date"></b><small id="session-status"></small></div></div>
+      <div class="actions"><button data-do="route" data-page="Saves" class="quiet" title="Open save manager">Save manager</button><button data-do="advance" data-n="3" class="outline" title="Advance three months">+ Quarter</button><button data-do="advance" data-n="1" class="primary" title="Advance one month (Shift + N)">Next month <span aria-hidden="true">→</span></button></div>
+    </header>
+    <div class="tape" id="tape" aria-label="Market snapshot"></div>
+    <main id="workspace" tabindex="-1"></main>
+    <footer class="footer"><span>WALL STREET EMPIRE <b>V5</b></span><span id="footer-state"></span><span>USD BASE CURRENCY</span></footer>
+  </div>
+</div>
+<dialog id="dialog"></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<script>(function(root){'use strict';
+const SECTORS = [
+  {name:'Technology', beta:1.55, oil:-.10, growth:.065, multiple:16},
+  {name:'Industrials', beta:1.35, oil:-.22, growth:.031, multiple:11},
+  {name:'Consumer', beta:.85, oil:-.18, growth:.027, multiple:12},
+  {name:'Financials', beta:1.25, oil:0, growth:.029, multiple:10},
+  {name:'Energy', beta:.90, oil:1.10, growth:.023, multiple:8},
+  {name:'Healthcare', beta:.45, oil:-.04, growth:.042, multiple:15},
+];
+const REGIONS = {
+  US:{name:'United States', currency:'USD', rate:.040, inflation:.027, gdp:.023, unemployment:.044},
+  EU:{name:'Euro Area', currency:'EUR', rate:.028, inflation:.021, gdp:.016, unemployment:.062, fx:1.085},
+  JP:{name:'Japan', currency:'JPY', rate:.009, inflation:.022, gdp:.012, unemployment:.027, fx:.00668},
+};
+const ROSTER = [
+  ['NOVA','Nova Compute',0,'US',52,.22],['ORBT','Orbit Systems',0,'JP',32,.15],
+  ['KINT','Kinetic Industries',1,'JP',43,.12],['ATLS','Atlas Logistics',1,'US',25,.09],
+  ['MESA','Mesa Retail',2,'US',38,.08],['LUMA','Luma Foods',2,'EU',24,.10],
+  ['UNBN','Union Bank',3,'US',48,.23],['CRES','Crest Financial',3,'EU',31,.20],
+  ['VOLT','Volt Energy',4,'US',42,.16],['NORD','Nord Resources',4,'EU',28,.13],
+  ['VITA','Vita Health',5,'EU',46,.19],['GENX','Genex Pharma',5,'JP',22,.11],
+  ['CLDR','Caldera Networks',0,'EU',62,.24],['SYLE','Sylven Robotics',0,'JP',31,.16],
+  ['BRDG','Bridgefield Rail',1,'EU',39,.15],['KEST','Kestrel Components',1,'US',27,.11],
+  ['MORN','Morrow Brands',2,'JP',45,.14],['HABT','Habitat Stores',2,'EU',21,.07],
+  ['ASTR','Aster Assurance',3,'JP',40,.19],['WREN','Wren Payments',3,'US',33,.20],
+  ['COVA','Covalent Power',4,'EU',41,.21],['FLNT','Flint Resources',4,'JP',26,.14],
+  ['ARDA','Arden Diagnostics',5,'US',49,.20],['ECHO','Echo Medical',5,'EU',29,.13],
+];
+const SEEDS = [
+  ['PINE','Pinecone Software',0,'US',18,.14],['KOYO','Koyo Precision',1,'JP',16,.11],
+  ['AMBL','Amble Foods',2,'EU',12,.09],['ACRN','Acorn Payments',3,'US',17,.17],
+  ['BASN','Basin Renewables',4,'US',19,.12],['NIMB','Nimbus Diagnostics',5,'JP',17,.13],
+  ['HLIO','Helio Grid',4,'EU',15,.11],['LARK','Lark Logistics',1,'EU',14,.10],
+];
+const SCENARIOS = {
+  baseline:{name:'Soft Landing', summary:'Disinflation, modest growth and a balanced deal market.', cash:100000},
+  inflation:{name:'Inflation Breakout', summary:'Sticky inflation, high yields and a commodity squeeze.', cash:100000},
+  crunch:{name:'Credit Crunch', summary:'Widening spreads, falling demand and cheap targets.', cash:100000},
+  sponsor:{name:'Independent Sponsor', summary:'Start as a Director with capital to deploy.', cash:2500000},
+};
+const RANKS = ['Analyst','Associate','Vice President','Director','Managing Director','Founder'];
+const SALARIES = [9000,15000,25000,38000,60000,0];
+const PROMOTIONS = [[35,14,0],[85,22,1],[155,34,2],[245,48,4],[360,65,6]];
+const STYLES = ['Value','Momentum','Macro','Balanced'];
+const MANDATES = ['M&A','IPO','Debt Financing'];
+const FUNDS = [
+  {name:'Orion Capital',style:'Value',capital:60000000,pace:3},
+  {name:'Meridian Partners',style:'Momentum',capital:55000000,pace:2},
+  {name:'Apex Macro',style:'Macro',capital:70000000,pace:3},
+  {name:'Juniper Asset Management',style:'Balanced',capital:80000000,pace:4},
+];
+const PE_PLANS = {
+  Growth:{cost:.045, cap:.12, growth:.027, margin:0, label:'Sales expansion'},
+  Efficiency:{cost:.035, cap:.09, growth:-.003, margin:.013, label:'Operational efficiency'},
+  Deleverage:{cost:.025, cap:.10, growth:0, margin:0, label:'Repay debt with fresh equity'},
+};
+
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+const average = xs => xs.reduce((a,b)=>a+b,0)/Math.max(1,xs.length);
+const sum = xs => xs.reduce((a,b)=>a+b,0);
+const append = (xs,x,limit=241) => { xs.push(x); if(xs.length>limit) xs.shift(); };
+const fail = name => { throw new Error(name); };
+const requireThat = (ok,message) => { if(!ok) fail(message); };
+const own = (object,key) => Object.hasOwn(object,key);
+const whole = (x,min,max) => {
+  x=Number(x);
+  requireThat(Number.isSafeInteger(x)&&x>=min&&x<=max,`Enter a whole number from ${min.toLocaleString('en-US')} to ${max.toLocaleString('en-US')}.`);
+  return x;
+};
+const choose = (x,list) => { requireThat(list.includes(x),'Invalid selection.'); return x; };
+function rand(s) {
+  s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;
+  return s.rng/4294967296;
+}
+const noise = s => rand(s)+rand(s)+rand(s)+rand(s)-2;
+const cf = (s,id) => s.firms.find(f=>f.id===id);
+const live = s => s.firms.filter(f=>f.status==='Listed');
+const netDebt = f => f.debt-f.cash;
+function publicFloat(s,f) {
+  return Math.max(0,Math.floor(f.shares-(s.player.shares[f.id]||0)-sum(s.rivals.map(r=>r.h[f.id]||0))));
+}
+const assets = f => f.cash+f.plant+f.wc+f.goodwill;
+const ev = f => f.price*f.shares+netDebt(f);
+const fiscal = month => `${2027+Math.floor(month/12)}-${String(month%12+1).padStart(2,'0')}`;
+function news(s,tag,title,body='') {
+  s.news.unshift({month:s.month,tag,title,body});
+  if(s.news.length>150) s.news.pop();
+}
+function activity(s,title,amount=0) {
+  s.ledger.unshift({month:s.month,title,amount});
+  if(s.ledger.length>220) s.ledger.pop();
+}
+function actionCost(s,energy,cash=0) {
+  requireThat(s.player.energy>=energy,`Requires ${energy} work capacity. Advance one month to replenish it.`);
+  requireThat(Number.isFinite(cash)&&cash>=0&&s.player.cash>=cash,'Insufficient available cash.');
+  s.player.energy-=energy;
+  s.player.cash-=cash;
+}
+function makeFirm(s,row,status='Listed') {
+  const [id,name,sector,region,price,margin]=row;
+  const shares=status==='Private'?1000000:10000000;
+  const rev=price*shares/(margin*SECTORS[sector].multiple);
+  const leveraged=['NORD','GENX','HABT','FLNT'].includes(id);
+  const debt=rev*(leveraged?.48+rand(s)*.18:.14+rand(s)*.22);
+  const cash=rev*(.08+rand(s)*.05), plant=rev*(.35+rand(s)*.25), wc=rev*.11;
+  const coupon=s.macro[region].rate+(leveraged?.058:.018)+rand(s)*.018;
+  const baseGrowth=SECTORS[sector].growth+noise(s)*.022;
+  const monthFlow={rev:rev/12,ebitda:rev*margin/12,da:plant*.075/12,interest:debt*coupon/12};
+  monthFlow.net=(monthFlow.ebitda-monthFlow.da-monthFlow.interest)*.75;
+  monthFlow.capex=monthFlow.da+rev*.007/12;
+  monthFlow.cfo=monthFlow.net+monthFlow.da;
+  monthFlow.dividend=Math.max(0,monthFlow.net*.22);
+  const f={id,name,sector,region,price,prev:price,shares,rev,margin,baseMargin:margin,baseGrowth,debt,cash,plant,wc,goodwill:0,coupon,
+    book:cash+plant+wc-debt, status, impulse:0, issueMonth:s.month-12, refinance:s.month+18+Math.floor(rand(s)*36), reports:[],
+    history:[price], last:monthFlow, quarter:emptyFlow(), coverage:null, exitPrice:0, lastAcquisition:-12};
+  return f;
+}
+function emptyFlow() { return {rev:0,ebitda:0,da:0,interest:0,net:0,capex:0,cfo:0,dividend:0}; }
+function initial(seed=Date.now()>>>0,scenario='baseline') {
+  choose(scenario,Object.keys(SCENARIOS));
+  seed=whole(seed,0,4294967295);
+  const start=SCENARIOS[scenario], sponsor=scenario==='sponsor';
+  const s={v:5,seed,rng:seed,scenario,month:0,next:1,oil:77,spread:.018,risk:0,cycle:'Expansion',index:1000,
+    macro:Object.fromEntries(Object.entries(REGIONS).map(([id,r])=>[id,{rate:r.rate,inflation:r.inflation,gdp:r.gdp,unemployment:r.unemployment,fx:r.fx||1,prevFX:r.fx||1}])),
+    firms:[], credit:[], rivals:[], mandates:[], opportunities:[], buyouts:[], exits:[], fund:null, orders:[], campaigns:[], news:[], ledger:[], timeline:[],
+    player:{cash:start.cash, energy:100,rank:sponsor?3:0,xp:sponsor?170:0,rep:sponsor?35:10,closed:sponsor?2:0,
+      shares:{},fx:{},bonds:{},derivatives:[], tracks:{Banking:0,Research:0,Investing:0}, specialty:'Generalist', record:{orders:0,closed:0,exits:0,peak:start.cash,boardWins:0}},
+  };
+  if(scenario==='inflation'){s.oil=112;s.spread=.029;s.risk=.18; for(const m of Object.values(s.macro)){m.inflation+=.038;m.rate+=.025;}}
+  if(scenario==='crunch'){s.oil=51;s.spread=.062;s.risk=.7;for(const m of Object.values(s.macro)){m.gdp-=.052;m.unemployment+=.022;}}
+  s.cycle=cycleName(s);
+  s.firms=[...ROSTER.map(r=>makeFirm(s,r)),...SEEDS.map(r=>makeFirm(s,r,'Private'))];
+  s.rivals=FUNDS.map(r=>({...r,cash:r.capital,h:{},nav:r.capital,return:0,fees:0,mandates:0,acquisitions:0,last:'Holding cash'}));
+  refreshBonds(s,true); refreshMandates(s);
+  news(s,'CAREER','Welcome to Wall Street Empire',start.summary+' Markets are paused until you advance time.');
+  record(s);
+  return s;
+}
+function cycleName(s) {
+  const g=average(Object.values(s.macro).map(m=>m.gdp));
+  const i=average(Object.values(s.macro).map(m=>m.inflation));
+  if(s.spread>.052) return 'Credit stress';
+  if(g<-.004) return 'Recession';
+  if(i>.048) return 'Inflation shock';
+  if(g>.033) return 'Expansion boom';
+  return 'Expansion';
+}
+function macroStep(s) {
+  const old=s.cycle;
+  const common=noise(s);
+  const roll=rand(s);
+  let demand=0, supply=0, risk=0, oil=0, event;
+  if(roll<.047){demand=-.022;risk=.24;event=['Global demand shock','Orders and hiring weaken across all three regions.'];}
+  else if(roll<.089){supply=.014;oil=17;risk=.08;event=['Energy supply disruption','Higher crude prices lift inflation and squeeze non-energy margins.'];}
+  else if(roll<.126){demand=.017;risk=-.08;event=['Productivity wave','Investment and productivity estimates rise.'];}
+  else if(roll<.154){supply=-.010;oil=-8;event=['Goods prices cool','Input costs fall and expected policy paths soften.'];}
+  else if(roll<.186){risk=.36;event=['Wholesale funding shock','Credit spreads gap wider and highly leveraged issuers face refinancing pressure.'];}
+  else if(roll<.212){oil=-14;risk=.05;event=['Crude inventory glut','Energy earnings expectations fall as crude reprices.'];}
+  if(event) news(s,'MACRO',event[0],event[1]);
+  s.risk=clamp(s.risk*.85+risk+common*.055,-.22,1.4);
+  s.oil=clamp(s.oil+(77-s.oil)*.095+oil+common*3+noise(s)*3,30,166);
+  s.spread=clamp(.018+s.risk*.055+Math.max(0,-average(Object.values(s.macro).map(m=>m.gdp)))*.22,.006,.125);
+  for(const [id,m] of Object.entries(s.macro)){
+    const base=REGIONS[id], oldRate=m.rate;
+    m.gdp=clamp(m.gdp+(base.gdp-m.gdp)*.15-(m.rate-base.rate)*.14+common*.006+noise(s)*.004+demand,-.085,.075);
+    m.inflation=clamp(m.inflation+(base.inflation-m.inflation)*.13+(m.gdp-base.gdp)*.065-(m.rate-base.rate)*.065+common*.002+noise(s)*.002+supply,-.015,.115);
+    m.unemployment=clamp(m.unemployment+(base.unemployment-m.unemployment)*.11-(m.gdp-base.gdp)*.11+noise(s)*.0015,.019,.18);
+    const target=clamp(base.rate+1.25*(m.inflation-base.inflation)+.55*(m.gdp-base.gdp),0,.13);
+    m.rate+=clamp((target-m.rate)*.4,-.006,.006);
+    if(Math.abs(m.rate-oldRate)>.0049) news(s,'RATES',`${base.name} policy rate ${m.rate>oldRate?'rises':'falls'} to ${(m.rate*100).toFixed(2)}%`);
+    m.prevFX=m.fx;
+  }
+  for(const id of ['EU','JP']){
+    const m=s.macro[id], base=REGIONS[id];
+    const carry=(m.rate-s.macro.US.rate)-(base.rate-REGIONS.US.rate);
+    const target=base.fx*Math.exp(carry*5-(m.inflation-s.macro.US.inflation)*2);
+    const move=clamp(Math.log(target/m.fx)*.10+(m.gdp-s.macro.US.gdp)*.18-s.risk*.005+noise(s)*.020,-.105,.105);
+    m.fx=clamp(m.fx*Math.exp(move),base.fx*.49,base.fx*2.1);
+  }
+  s.cycle=cycleName(s);
+  if(old!==s.cycle) news(s,'MACRO',`Cycle shifts to ${s.cycle.toLowerCase()}`,'Review financing exposure and sector positioning.');
+}
+function creditRisk(s,f) {
+  const e=Math.max(f.rev*.02,f.rev*f.margin);
+  return clamp(.005+s.spread*.48+Math.max(0,netDebt(f)/e-1.3)*.012+Math.max(0,f.debt*f.coupon/e-.23)*.09,.006,.29);
+}
+function fairValue(s,f) {
+  const sector=SECTORS[f.sector], m=s.macro[f.region];
+  const ebitda=f.rev*(f.margin*.75+f.baseMargin*.25);
+  const multiple=clamp(sector.multiple*(1+(f.baseGrowth-sector.growth)*4-(m.rate-REGIONS[f.region].rate)*6-s.risk*.16),3,25);
+  return Math.max(.05,(Math.max(0,ebitda)*multiple-netDebt(f))/f.shares);
+}
+function firmStep(s,f) {
+  if(!['Listed','Private'].includes(f.status)) return;
+  const m=s.macro[f.region], region=REGIONS[f.region], sect=SECTORS[f.sector];
+  f.prev=f.price;
+  const surprise=noise(s)*.045;
+  const baseDemand=m.gdp-region.gdp;
+  const energy=(s.oil-77)/77*sect.oil;
+  const yearly=clamp(f.baseGrowth+(m.inflation-region.inflation)*.45+baseDemand*sect.beta*2+energy*.18+surprise,-.32,.35);
+  f.rev*=Math.exp(yearly/12);
+  const targetMargin=f.baseMargin+baseDemand*sect.beta*.49+energy*.095-(m.inflation-region.inflation)*.29;
+  f.margin=clamp(f.margin+(targetMargin-f.margin)*.24+noise(s)*.009,-.08,.39);
+  if(f.refinance<=s.month && f.debt>0){
+    f.coupon=clamp(m.rate+creditRisk(s,f),.008,.32);
+    f.refinance=s.month+24+Math.floor(rand(s)*32);
+  }
+  const rev=f.rev/12, ebitda=rev*f.margin, da=f.plant*.075/12, interest=f.debt*f.coupon/12;
+  const preTax=ebitda-da-interest, net=preTax-Math.max(0,preTax)*.25;
+  const capex=da+rev*(.006+Math.max(0,yearly)*.14);
+  const deltaWC=(f.rev*.11-f.wc)*.22;
+  const cfo=net+da-deltaWC;
+  const cashSweep=f.debt<f.rev*.07?Math.max(0,f.cash-f.rev*.36)*.045:0;
+  const dividend=f.status==='Listed'?Math.min(Math.max(0,net*.22)+cashSweep,Math.max(0,f.cash+cfo-capex-f.rev*.035)):0;
+  f.cash+=cfo-capex-dividend; f.plant+=capex-da; f.wc+=deltaWC; f.book+=net-dividend;
+  if(f.cash>f.rev*.15&&f.debt>0){
+    const repayment=Math.min(f.debt,(f.cash-f.rev*.15)*.19);
+    f.debt-=repayment; f.cash-=repayment;
+  }
+  const canBorrow=f.debt<f.rev*.63&&creditRisk(s,f)<.16;
+  if(f.cash<f.rev*.042&&canBorrow){
+    const raise=Math.min(f.rev*.084-f.cash,f.rev*.63-f.debt);
+    if(raise>0){f.coupon=(f.coupon*f.debt+raise*(m.rate+creditRisk(s,f)))/(f.debt+raise);f.debt+=raise;f.cash+=raise;}
+  }
+  if(f.cash<0||(f.debt>f.rev*.42&&creditRisk(s,f)>.087&&s.risk>.33&&rand(s)<(s.risk-.20)*.12)){
+    const proceeds=Math.max(0,assets(f)*.45-f.debt);
+    retire(s,f,'Defaulted',proceeds/f.shares);
+    news(s,'CREDIT',`${f.id} files for restructuring`,'Equities settle at liquidation value. Corporate bonds receive the recovery rate.');
+    return;
+  }
+  f.last={rev,ebitda,da,interest,net,capex,cfo,dividend};
+  for(const [key,value] of Object.entries(f.last)) f.quarter[key]+=value;
+  if(dividend>0){
+    const perShare=dividend/f.shares;
+    s.player.cash+=(s.player.shares[f.id]||0)*perShare;
+    for(const rival of s.rivals) rival.cash+=(rival.h[f.id]||0)*perShare;
+  }
+  let extra=0;
+  if(s.month%3===0){
+    const old=f.reports.at(-1);
+    if(old && old.ebitda>0){
+      const delta=f.quarter.ebitda/old.ebitda-1;
+      extra=clamp(delta*.065,-.032,.032);
+      if(Math.abs(delta)>.24&&f.status==='Listed')
+        news(s,'COMPANIES',`${f.id} quarterly EBITDA ${delta>0?'rises':'falls'} ${(Math.abs(delta)*100).toFixed(0)}%`,'Change versus the prior simulated quarter.');
+    }
+    append(f.reports,{month:s.month,...f.quarter,cash:f.cash,debt:f.debt,plant:f.plant,wc:f.wc,goodwill:f.goodwill,book:f.book,shares:f.shares},40);
+    f.quarter=emptyFlow();
+  }
+  const adjustment=clamp(Math.log(fairValue(s,f)/f.price)*.23+noise(s)*(.032+s.risk*.019)+f.impulse+extra+surprise*.12,-.28,.27);
+  f.price=Math.max(.03,f.price*Math.exp(adjustment)-dividend/f.shares);
+  f.impulse*=.20;
+  append(f.history,f.price);
+}
+function retire(s,f,status,price,successor) {
+  f.status=status; f.exitPrice=price; f.price=price;
+  const p=s.player;
+  p.cash+=(p.shares[f.id]||0)*price; delete p.shares[f.id];
+  for(const r of s.rivals){r.cash+=(r.h[f.id]||0)*price;delete r.h[f.id];}
+  for(const b of s.credit.filter(b=>b.issuer===f.id&&b.status==='Active')){
+    if(successor){b.issuer=successor.id;}
+    else if(status==='Defaulted') settleBond(s,b,b.recovery,'Defaulted');
+  }
+  for(const o of s.orders.filter(o=>o.asset===f.id&&o.status==='Open')) o.status='Cancelled';
+  for(const c of s.campaigns.filter(c=>c.target===f.id&&c.status==='Voting')) c.status='Cancelled';
+  for(const d of p.derivatives.filter(d=>d.asset===f.id)) d.settlement=price;
+  for(const o of s.opportunities.filter(o=>o.status==='Open'&&(o.target===f.id||o.buyer===f.id))) o.status='Expired';
+  for(const d of s.mandates.filter(d=>!d.result&&(d.target===f.id||d.buyer===f.id))) finishMandate(s,d,'Cancelled');
+}
+function addListingPipeline(s) {
+  const count=s.firms.filter(f=>f.status==='Private').length;
+  if(count>=7||(count>=3&&s.month%4!==0)) return;
+  const row=SEEDS[Math.floor(rand(s)*SEEDS.length)];
+  const seq=s.next++;
+  s.firms.push(makeFirm(s,[`P${seq}`,`${row[1]} Holdings ${seq}`,...row.slice(2)],'Private'));
+}
+function companyEvent(s) {
+  if(rand(s)>.23) return;
+  const pool=live(s);
+  if(!pool.length) return;
+  const f=pool[Math.floor(rand(s)*pool.length)];
+  if(rand(s)<.49){
+    f.impulse+=.087; f.rev*=1.022;
+    news(s,'COMPANIES',`${f.id} wins a landmark contract`,`${f.name} raises its revenue run rate and draws buying interest.`);
+  }else{
+    f.impulse-=.11; f.cash-=f.rev*.019; f.book-=f.rev*.019;
+    news(s,'COMPANIES',`${f.id} faces an unexpected operating charge`,`${f.name} records a cash charge and its trading outlook weakens.`);
+  }
+}
+
+const usdRate = s => s.macro.US.rate;
+const bond = (s,id) => s.credit.find(b=>b.id===id);
+function yieldToMaturity(s,b) {
+  const issuer=cf(s,b.issuer);
+  const tenor=Math.max(0,b.end-s.month)/12;
+  const slope=clamp(.004+(.04-usdRate(s))*.16-s.risk*.003,-.014,.012);
+  return Math.max(.001,usdRate(s)+slope*Math.min(1,tenor/5)+(issuer?creditRisk(s,issuer):0));
+}
+function bondPrice(s,b) {
+  const y=yieldToMaturity(s,b)/12, n=Math.max(0,b.end-s.month), d=(1+y)**-n;
+  return 1000*(d+b.coupon/12*(1-d)/y);
+}
+function refreshBonds(s,first=false) {
+  if(!first&&s.month%6!==0) return;
+  const programs=[['UST2',null,24,.48],['UST5',null,60,1],['IG',live(s).filter(f=>creditRisk(s,f)<.065).sort((a,b)=>creditRisk(s,a)-creditRisk(s,b))[0],36,.53],
+    ['HY',live(s).sort((a,b)=>creditRisk(s,b)-creditRisk(s,a))[0],24,.33]];
+  for(const [program,firm,term,recovery] of programs){
+    if((program==='IG'||program==='HY')&&!firm) continue;
+    if(s.credit.some(b=>b.program===program&&b.status==='Active'&&b.end-s.month>term/2)) continue;
+    const b={id:`${program}-${s.month}`,program,issuer:firm?.id||null,end:s.month+term,coupon:0,recovery,status:'Active'};
+    b.coupon=yieldToMaturity(s,b);
+    s.credit.push(b);
+  }
+  s.credit=s.credit.filter(b=>b.status==='Active'||b.end>s.month-60);
+}
+function settleBond(s,b,ratio,status) {
+  const p=s.player;
+  const units=p.bonds[b.id]||0;
+  p.cash+=1000*ratio*units;
+  if(units) activity(s,`${b.id} ${status.toLowerCase()}`,1000*ratio*units);
+  delete p.bonds[b.id];
+  b.status=status;
+}
+function creditStep(s) {
+  for(const b of s.credit.filter(b=>b.status==='Active')){
+    if(b.end<=s.month) settleBond(s,b,1+b.coupon/12,'Matured');
+    else s.player.cash+=(s.player.bonds[b.id]||0)*1000*b.coupon/12;
+  }
+  refreshBonds(s);
+}
+function marketQuote(s,kind,id,side,qty) {
+  const f=kind==='Equities'?cf(s,id):null;
+  const b=kind==='Bonds'?bond(s,id):null;
+  const fx=kind==='FX'&&['EU','JP'].includes(id)?s.macro[id]:null;
+  requireThat(f?.status==='Listed'||b?.status==='Active'||fx,'This instrument is unavailable.');
+  const mark=f?.price??(b?bondPrice(s,b):fx.fx);
+  const spread=f ? .0008+clamp(qty/f.shares*.50,0,.025) : b ? .0015+(b.issuer?s.spread*.065:0) : .00045;
+  const fill=mark*(1+(side==='Buy'?1:-1)*spread);
+  const gross=fill*qty, fee=Math.max(1,gross*(f?.status==='Listed'?.00055:.00025));
+  return {mark,fill,fee,net:side==='Buy'?-(gross+fee):gross-fee};
+}
+function execution(s,kind,id,side,qty) {
+  const p=s.player, holdings=kind==='Equities'?p.shares:kind==='Bonds'?p.bonds:p.fx;
+  const quote=marketQuote(s,kind,id,side,qty);
+  if(side==='Sell') requireThat(own(holdings,id)&&holdings[id]>=qty,'Insufficient settled units.');
+  if(side==='Buy'&&kind==='Equities') requireThat(publicFloat(s,cf(s,id))>=qty,'Insufficient public float.');
+  requireThat(p.cash+quote.net>=0,'Insufficient available cash.');
+  p.cash+=quote.net;
+  holdings[id]=(holdings[id]||0)+(side==='Buy'?qty:-qty);
+  if(holdings[id]===0) delete holdings[id];
+  if(kind==='Equities'){
+    const f=cf(s,id);
+    f.impulse+=clamp((side==='Buy'?1:-1)*qty/f.shares*.8,-.035,.035);
+  }
+  p.record.orders++;
+  activity(s,`${side} ${qty.toLocaleString('en-US')} ${id}`,quote.net);
+  return quote;
+}
+function order(s,kind,id,side,qty,limit=null) {
+  choose(kind,['Equities','Bonds','FX']); choose(side,['Buy','Sell']);
+  qty=whole(qty,1,kind==='FX'?1000000000:10000000);
+  const quote=marketQuote(s,kind,id,side,qty);
+  if(limit===null) return execution(s,kind,id,side,qty);
+  requireThat(kind==='Equities','Limit orders are available for equities.');
+  limit=Number(limit);
+  requireThat(Number.isFinite(limit)&&limit>=.01&&limit<=1e8,'Enter a valid limit price.');
+  if(side==='Buy'?quote.fill<=limit:quote.fill>=limit) return execution(s,kind,id,side,qty);
+  requireThat(s.orders.filter(o=>o.status==='Open').length<50,'Maximum 50 open orders.');
+  s.orders.push({id:s.next++,kind,asset:id,side,qty,limit,month:s.month,end:s.month+6,status:'Open'});
+  activity(s,`Working limit · ${side} ${qty} ${id}`);
+  return null;
+}
+function cancelOrder(s,id) {
+  const o=s.orders.find(o=>o.id===id&&o.status==='Open');
+  requireThat(o,'Order is unavailable.');
+  o.status='Cancelled'; activity(s,`Cancelled limit #${id}`);
+}
+function orderStep(s) {
+  for(const o of s.orders.filter(o=>o.status==='Open')){
+    try {
+      const q=marketQuote(s,o.kind,o.asset,o.side,o.qty);
+      if(o.side==='Buy'?q.fill<=o.limit:q.fill>=o.limit){
+        execution(s,o.kind,o.asset,o.side,o.qty); o.status='Filled';
+      }else if(o.end<=s.month) o.status='Expired';
+    }catch(error){o.status='Rejected';activity(s,`Limit #${o.id} rejected · ${error.message}`);}
+  }
+  s.orders=s.orders.filter(o=>o.status==='Open'||o.month>s.month-30);
+}
+function underlying(s,id) {
+  if(id==='WSE') return s.index;
+  if(id==='WTI') return s.oil;
+  if(id==='EUR') return s.macro.EU.fx;
+  if(id==='JPY') return s.macro.JP.fx;
+  return cf(s,id)?.price;
+}
+function normalCDF(x) {
+  const a=1/(1+.2316419*Math.abs(x));
+  const v=1-Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*a*(.319381530+a*(-.356563782+a*(1.781477937+a*(-1.821255978+a*1.330274429))));
+  return x<0?1-v:v;
+}
+function multiplier(id) { return ({WSE:10,WTI:100,EUR:10000,JPY:1000000})[id]||100; }
+function forward(s,id,spot,months) {
+  const carry=id==='EUR'?s.macro.EU.rate:id==='JPY'?s.macro.JP.rate:id==='WTI'?.02:id==='WSE'?.015:.022;
+  return spot*Math.exp((usdRate(s)-carry)*months/12);
+}
+function derivativeMark(s,d) {
+  const spot=d.settlement??underlying(s,d.asset);
+  const months=d.settlement===null?Math.max(0,d.end-s.month):0;
+  if(d.kind==='Future') return forward(s,d.asset,spot,months);
+  const intrinsic=Math.max(0,d.kind==='Call'?spot-d.strike:d.strike-spot);
+  if(months===0||spot<=0) return intrinsic;
+  const t=months/12, vol=clamp((d.asset==='WSE'?.22:d.asset==='WTI'?.40:['EUR','JPY'].includes(d.asset)?.13:.30)+s.risk*.17,.08,.7);
+  const disc=Math.exp(-usdRate(s)*t), fwd=forward(s,d.asset,spot,months);
+  const d1=(Math.log(fwd/d.strike)+vol**2*t/2)/(vol*Math.sqrt(t)), d2=d1-vol*Math.sqrt(t);
+  return Math.max(0,disc*(d.kind==='Call'?fwd*normalCDF(d1)-d.strike*normalCDF(d2):d.strike*normalCDF(-d2)-fwd*normalCDF(-d1)));
+}
+function derivativeQuote(s,kind,asset,side,tenor,moneyness,qty) {
+  choose(kind,['Call','Put','Future']); choose(side,kind==='Future'?['Long','Short']:['Long']);
+  tenor=whole(tenor,1,12); qty=whole(qty,1,10000);
+  choose(moneyness,[.9,1,1.1]);
+  requireThat(['WSE','WTI','EUR','JPY'].includes(asset)||cf(s,asset)?.status==='Listed','Invalid underlying.');
+  const strike=underlying(s,asset)*moneyness;
+  const d={kind,asset,side,qty,strike,mult:multiplier(asset),end:s.month+tenor,settlement:null,margin:0,last:0,paid:0,variation:0};
+  d.last=derivativeMark(s,d);
+  const notional=underlying(s,asset)*d.mult*qty;
+  const fee=Math.max(2.5,qty*1.25);
+  d.margin=kind==='Future'?notional*.19:0;
+  d.paid=kind==='Future'?0:d.last*d.mult*qty;
+  return {d,cost:d.margin+d.paid+fee,notional,fee};
+}
+function openDerivative(s,...args) {
+  requireThat(s.player.derivatives.length<40,'Maximum 40 open contracts.');
+  const {d,cost}=derivativeQuote(s,...args);
+  actionCost(s,0,cost);
+  d.id=s.next++;
+  s.player.derivatives.push(d);
+  s.player.record.orders++;
+  activity(s,`${d.side} ${d.qty} ${d.asset} ${d.kind.toLowerCase()}`,-cost);
+}
+function closeDerivative(s,id) {
+  const d=s.player.derivatives.find(d=>d.id===id);
+  requireThat(d,'Contract is unavailable.');
+  const proceeds=d.kind==='Future'?d.margin:derivativeMark(s,d)*d.mult*d.qty*.996;
+  s.player.cash+=proceeds;
+  s.player.derivatives=s.player.derivatives.filter(x=>x!==d);
+  activity(s,`Closed ${d.asset} ${d.kind.toLowerCase()}`,proceeds);
+}
+function derivativeStep(s) {
+  const p=s.player, remaining=[];
+  for(const d of p.derivatives){
+    const mark=derivativeMark(s,d);
+    const expired=d.end<=s.month||d.settlement!==null;
+    if(d.kind==='Future'){
+      const change=(mark-d.last)*d.mult*d.qty*(d.side==='Long'?1:-1);
+      d.margin+=change; d.variation+=change; d.last=mark;
+      const notional=mark*d.mult*d.qty;
+      if(expired||d.margin<notional*.115){
+        if(!expired && p.cash>=notional*.19-d.margin){const top=notional*.19-d.margin;p.cash-=top;d.margin+=top;activity(s,`Margin top-up · ${d.asset}`,-top);remaining.push(d);}
+        else {
+          const settlement=Math.max(-p.cash,d.margin);
+          p.cash+=settlement;
+          activity(s,`${expired?'Settled':'Margin liquidation'} · ${d.asset} future`,settlement);
+        }
+      }else remaining.push(d);
+    }else if(expired){
+      const settlement=mark*d.mult*d.qty;
+      p.cash+=settlement;
+      activity(s,`Settled ${d.asset} ${d.kind.toLowerCase()}`,settlement);
+    }else remaining.push(d);
+  }
+  p.derivatives=remaining;
+}
+function positions(s) {
+  const p=s.player;
+  const equities=sum(Object.entries(p.shares).map(([id,n])=>n*cf(s,id).price));
+  const fx=sum(Object.entries(p.fx).map(([id,n])=>n*s.macro[id].fx));
+  const credit=sum(Object.entries(p.bonds).map(([id,n])=>n*bondPrice(s,bond(s,id))));
+  const derivatives=sum(p.derivatives.map(d=>d.kind==='Future'?d.margin:derivativeMark(s,d)*d.mult*d.qty));
+  const buyouts=sum(s.buyouts.map(d=>peValue(s,d)*d.stake));
+  const fund=s.fund?s.fund.units*s.fund.unitPrice:0;
+  return {Cash:p.cash,Equities:equities,Bonds:credit,FX:fx,Derivatives:derivatives,'Private Equity':buyouts,'Fund Stake':fund};
+}
+const worth = s => sum(Object.values(positions(s)));
+
+const firmForDeal = (s,d) => cf(s,d.target);
+const prestige = (s,n) => {s.player.rep=clamp(s.player.rep+n,0,100);};
+function newOpportunity(s,kind,target,buyer=null) {
+  const premium=.13+rand(s)*.17;
+  const equity=target.price*target.shares;
+  const value=kind==='M&A'?equity*(1+premium):kind==='IPO'?Math.max(1800000,equity*.30):target.rev*(.095+rand(s)*.070);
+  const difficulty=.22+rand(s)*.48;
+  s.opportunities.push({id:s.next++,kind,target:target.id,buyer:buyer?.id||null,month:s.month,end:s.month+5,value,difficulty,premium,
+    fee:value*(kind==='M&A'?.014:kind==='IPO'?.036:.009),status:'Open',rival:null});
+}
+function refreshMandates(s) {
+  for(const o of s.opportunities.filter(o=>o.status==='Open'&&o.end<=s.month)) o.status='Expired';
+  s.opportunities=s.opportunities.filter(o=>o.status==='Open'||o.month>s.month-18);
+  const listed=live(s);
+  const pool=s.firms.filter(f=>f.status==='Private');
+  for(const kind of MANDATES){
+    if(s.opportunities.filter(o=>o.status==='Open'&&o.kind===kind).length>=2) continue;
+    const eligible=(kind==='IPO'?pool:listed).filter(f=>!s.opportunities.some(o=>o.kind===kind&&o.target===f.id&&o.status==='Open')&&!s.mandates.some(d=>!d.result&&d.kind===kind&&d.target===f.id));
+    if(!eligible.length||(kind==='M&A'&&listed.length<12)) continue;
+    const target=eligible[Math.floor(rand(s)*eligible.length)];
+    const prospects=listed.filter(f=>f!==target&&s.month-f.lastAcquisition>=9&&f.price*f.shares>target.price*target.shares*.85).sort((a,b)=>Math.abs(a.sector-target.sector)-Math.abs(b.sector-target.sector));
+    const buyer=prospects[Math.floor(rand(s)*Math.min(5,prospects.length))];
+    if(kind!=='M&A'||buyer) newOpportunity(s,kind,target,kind==='M&A'?buyer:null);
+  }
+}
+function pitch(s,id,proposal) {
+  choose(proposal,['Standard','Premium']);
+  const o=s.opportunities.find(x=>x.id===id&&x.status==='Open');
+  requireThat(o,'This opportunity has been taken or expired.');
+  requireThat(s.mandates.filter(d=>!d.result).length<5,'Your team can run five live mandates.');
+  const p=s.player, premium=proposal==='Premium';
+  actionCost(s,premium?30:20);
+  const rating=clamp(.78+p.rep*.002+p.tracks.Banking*.0015+(p.specialty==='Banking'?.045:0)+(premium?.16:0)-o.difficulty*.32-s.risk*.12,.24,.97);
+  p.xp+=4; p.tracks.Banking+=2;
+  if(rand(s)>rating){
+    const rival=s.rivals[Math.floor(rand(s)*s.rivals.length)];
+    takeMandate(s,o,rival);
+    return false;
+  }
+  o.status='Won';
+  s.mandates.unshift({...o,stage:0,ready:s.month,deadline:s.month+6,quality:premium?1:0,completion:null,result:null,bonus:0,delegated:null});
+  news(s,'DEALS',`Mandate won · ${o.target} ${o.kind}`);
+  return true;
+}
+function takeMandate(s,o,r) {
+  o.status='Rival'; o.rival=r.name;
+  r.mandates++; r.last=`Won ${o.target} ${o.kind}`;
+  news(s,'STREET',`${r.name} wins the ${o.target} mandate`,`${o.kind} assignment in the ${SECTORS[cf(s,o.target).sector].name.toLowerCase()} sector.`);
+}
+function completeCorporate(s,d) {
+  const f=firmForDeal(s,d);
+  if(d.kind==='IPO'){
+    if(f.status!=='Private')return false;
+    const offer=fairValue(s,f)*.91, raised=d.value;
+    f.cash+=raised; f.book+=raised; f.shares+=raised/offer;
+    f.price=offer;f.prev=offer;f.status='Listed';f.history=[offer];f.issueMonth=s.month;
+    return true;
+  }
+  if(f.status!=='Listed')return false;
+  if(d.kind==='Debt Financing'){
+    if((f.debt+d.value)/f.rev>.8)return false;
+    const coupon=usdRate(s)+creditRisk(s,f)+.004;
+    f.coupon=(f.coupon*f.debt+coupon*d.value)/(f.debt+d.value);
+    f.cash+=d.value; f.debt+=d.value;
+    s.credit.push({id:`DCM-${d.id}`,program:'DCM',issuer:f.id,end:s.month+48,coupon,recovery:.44,status:'Active'});
+    return true;
+  }
+  const buyer=cf(s,d.buyer);
+  if(buyer?.status!=='Listed'||s.month-buyer.lastAcquisition<9)return false;
+  const originalDebt=buyer.debt, oldBuyerRevenue=buyer.rev;
+  const consideration=d.value;
+  const maxDebt=Math.max(0,(buyer.rev+f.rev)*.64-buyer.debt-f.debt);
+  const newDebt=Math.min(maxDebt,consideration*.36);
+  const cashUsed=Math.min(consideration*.22,Math.max(0,buyer.cash-buyer.rev*.065));
+  const equityRaise=consideration-newDebt-cashUsed;
+  const newLoanCoupon=s.macro[buyer.region].rate+creditRisk(s,buyer)+.018;
+  const newShares=equityRaise/(buyer.price*.96);
+  const purchaseAdjustment=consideration-f.book;
+  const fairAssetStepUp=Math.max(0,purchaseAdjustment), bargainGain=Math.max(0,-purchaseAdjustment);
+  const costs=d.fee;
+  if(buyer.cash-cashUsed-costs<0||newShares>buyer.shares*1.9)return false;
+  buyer.cash+=f.cash-cashUsed-costs;
+  buyer.book+=equityRaise-costs+bargainGain;
+  buyer.debt+=f.debt+newDebt;
+  buyer.coupon=buyer.debt?(buyer.coupon*originalDebt+f.coupon*f.debt+newDebt*newLoanCoupon)/buyer.debt:0;
+  buyer.plant+=f.plant; buyer.wc+=f.wc; buyer.goodwill+=f.goodwill+fairAssetStepUp;
+  buyer.margin=(buyer.margin*oldBuyerRevenue+f.margin*f.rev)/(oldBuyerRevenue+f.rev);
+  buyer.baseMargin=clamp((buyer.baseMargin*oldBuyerRevenue+f.baseMargin*f.rev)/(oldBuyerRevenue+f.rev)+(buyer.sector===f.sector?.012:.003),.02,.33);
+  buyer.rev+=f.rev; buyer.shares+=newShares;
+  buyer.impulse+=.024;buyer.lastAcquisition=s.month;
+  retire(s,f,'Acquired',consideration/f.shares,buyer);
+  return true;
+}
+function finishMandate(s,d,result) {
+  if(d.result) return;
+  d.result=result; d.completion=s.month;
+  if(result==='Closed'){
+    d.bonus=d.fee*(.011+s.player.rank*.004);
+    s.player.cash+=d.bonus; s.player.closed++; s.player.record.closed++;
+    s.player.xp+=24; s.player.tracks.Banking+=12; prestige(s,5);
+    activity(s,`Closing bonus · ${d.target} ${d.kind}`,d.bonus);
+  }else{s.player.xp+=5;prestige(s,-2);}
+  news(s,'DEALS',`${d.target} ${d.kind} · ${result.toLowerCase()}`,d.buyer?`Acquirer: ${d.buyer}`:'');
+}
+function executeDeal(s,id,mode) {
+  choose(mode,['Standard','Deep diligence']);
+  const d=s.mandates.find(d=>d.id===id&&!d.result);
+  requireThat(d,'Mandate is unavailable.');
+  requireThat(s.month>=d.ready,'Advance one month before the next stage.');
+  const deep=mode==='Deep diligence';
+  actionCost(s,(deep?30:18)-(s.player.specialty==='Banking'?4:0));
+  d.quality+=deep?2:1; d.stage++; d.ready=s.month+1;
+  if(d.stage<3) return 'Stage complete';
+  const odds=dealOdds(s,d);
+  if(rand(s)>=odds){finishMandate(s,d,'Failed');return d.result;}
+  // A successful acquisition can cancel other mandates, but must preserve its own close.
+  d.result='Closing';
+  const closed=completeCorporate(s,d);
+  d.result=null;
+  finishMandate(s,d,closed?'Closed':'Failed');
+  derivativeStep(s);
+  return d.result;
+}
+function dealOdds(s,d) {
+  return clamp(.50+d.quality*.072+s.player.rep*.003-d.difficulty*.22-s.risk*.20-(usdRate(s)-.04)*2,.10,.98);
+}
+function peTerms(s,id,leverage) {
+  const f=cf(s,id);
+  requireThat(f?.status==='Private','This target is unavailable.');
+  choose(leverage,[.35,.50,.65]);
+  const ebitda=f.rev*f.margin;
+  const entry=clamp(SECTORS[f.sector].multiple*.68-s.risk*.55,4,12);
+  const price=entry*ebitda;
+  const debt=price*leverage, stake=.10, equity=(price-debt)*stake, fee=price*.012*stake;
+  return {price,ebitda,entry,debt,stake,equity,fee,coupon:usdRate(s)+s.spread+.022+(leverage-.35)*.115};
+}
+function acquirePE(s,id,leverage) {
+  const p=s.player;
+  requireThat(p.rank>=1||p.rep>=23,'Reach Associate or 23 reputation.');
+  requireThat(s.buyouts.length<8,'Maximum eight active buyouts.');
+  const t=peTerms(s,id,leverage), f=cf(s,id);
+  actionCost(s,28,t.equity+t.fee);
+  f.status='Sponsored';
+  s.buyouts.unshift({id:s.next++,target:id,month:s.month,price:t.price,entry:t.entry,ebitda:t.ebitda,rev:f.rev,margin:f.margin,
+    debt:t.debt,stake:t.stake,coupon:t.coupon,originalDebt:t.debt,basis:t.equity+t.fee,capital:[{month:s.month,cost:t.equity+t.fee}],buffer:t.price*.015,
+    growth:0,efficiency:0,lastPlan:-1,improvements:0});
+  p.tracks.Investing+=5;p.xp+=8;
+  activity(s,`Acquired ${id} via sponsor consortium`,-t.equity-t.fee);
+  for(const o of s.opportunities.filter(o=>o.target===id&&o.status==='Open')) o.status='Expired';
+  for(const d of s.mandates.filter(d=>d.target===id&&!d.result)) finishMandate(s,d,'Cancelled');
+}
+function peValue(s,d) {
+  const multiple=clamp(d.entry+.38+d.improvements*.10-(usdRate(s)-.04)*37-(s.spread-.018)*32,2.75,16);
+  return Math.max(0,d.ebitda*multiple-d.debt+d.buffer);
+}
+function improvePE(s,id,plan) {
+  choose(plan,Object.keys(PE_PLANS));
+  const d=s.buyouts.find(d=>d.id===id);requireThat(d,'Investment is unavailable.');
+  requireThat(d.lastPlan!==s.month,'One operating decision per company each month.');
+  if(plan==='Growth') requireThat(d.growth<.105,'Growth program is fully deployed.');
+  if(plan==='Efficiency') requireThat(d.efficiency<.083,'Efficiency program is fully deployed.');
+  if(plan==='Deleverage') requireThat(d.debt>0,'The capital structure has no debt.');
+  const cfg=PE_PLANS[plan], contribution=plan==='Deleverage'?Math.min(d.debt,d.price*cfg.cost):d.price*cfg.cost;
+  const cost=contribution*d.stake;
+  actionCost(s,s.player.specialty==='Investing'?18:24,cost);
+  d.capital.push({month:s.month,cost});d.basis+=cost; d.lastPlan=s.month;d.improvements++;
+  if(plan==='Deleverage') d.debt-=contribution;
+  else if(plan==='Growth') d.growth=Math.min(cfg.cap,d.growth+cfg.growth);
+  else d.efficiency=Math.min(cfg.cap,d.efficiency+cfg.margin);
+  activity(s,`${d.target} · ${cfg.label}`,-cost);
+}
+function peExitQuote(s,d,route) {
+  return peValue(s,d)*d.stake*(route==='IPO listing'?.96+s.player.rep*.0013-s.risk*.085:.955-s.risk*.035);
+}
+function irr(s,d,proceeds) {
+  if(s.month===d.month) return null;
+  if(proceeds<=0)return -1;
+  const pv=r=>sum(d.capital.map(c=>c.cost*(1+r)**((s.month-c.month)/12)));
+  let lo=-.9999,hi=16;
+  if(pv(lo)>proceeds)return -.9999;
+  while(pv(hi)<proceeds&&hi<100000)hi*=2;
+  for(let i=0;i<45;i++){const mid=(lo+hi)/2;if(pv(mid)<proceeds)lo=mid;else hi=mid;}
+  return (lo+hi)/2;
+}
+function exitPE(s,id,route) {
+  choose(route,['Strategic sale','IPO listing']);
+  const d=s.buyouts.find(d=>d.id===id);requireThat(d,'Investment is unavailable.');
+  const months=s.month-d.month;
+  requireThat(months>=(route==='IPO listing'?18:6),route==='IPO listing'?'IPO exit requires an 18-month hold.':'Strategic sale requires a six-month hold.');
+  if(route==='IPO listing') requireThat(s.spread<.051&&d.debt/Math.max(1,d.ebitda)<4.8,'IPO window closed by credit conditions or leverage.');
+  actionCost(s,20);
+  const value=peExitQuote(s,d,route), f=cf(s,d.target);
+  sellBuyout(s,d,route,value);
+  f.rev=d.rev;f.baseMargin=clamp(d.margin,.02,.34);f.margin=d.margin;f.debt=d.debt;f.cash=d.buffer;
+  f.book=assets(f)-f.debt;f.coupon=d.coupon;
+  f.price=Math.max(.05,peValue(s,d)/f.shares);f.prev=f.price;f.history=[f.price];
+  f.last=emptyFlow();f.quarter=emptyFlow();f.reports=[];
+  f.status=route==='IPO listing'?'Listed':'Private';
+  if(f.status==='Listed')f.issueMonth=s.month;
+  s.player.xp+=17;s.player.tracks.Investing+=9;s.player.record.exits++;prestige(s,value>=d.basis?4:1);
+}
+function sellBuyout(s,d,route,value) {
+  s.player.cash+=value;
+  s.buyouts=s.buyouts.filter(x=>x!==d);
+  s.exits.unshift({target:d.target,route,month:s.month,basis:d.basis,value,irr:irr(s,d,value)});
+  if(s.exits.length>70) s.exits.pop();
+  news(s,'PRIVATE',`${d.target} · ${route}`,`Realized multiple ${(value/d.basis).toFixed(2)}× on contributed capital.`);
+  activity(s,`${d.target} · ${route}`,value);
+}
+function peStep(s) {
+  for(const d of [...s.buyouts]){
+    const f=cf(s,d.target), m=s.macro[f.region], sect=SECTORS[f.sector];
+    const growth=clamp(f.baseGrowth+(m.gdp-REGIONS[f.region].gdp)*sect.beta*2+d.growth+noise(s)*.037,-.30,.29);
+    d.rev*=Math.exp(growth/12);
+    d.margin+=clamp((f.baseMargin+d.efficiency+(m.gdp-REGIONS[f.region].gdp)*.70-d.growth*.16-d.margin)*.28+noise(s)*.004,-.022,.022);
+    d.ebitda=d.rev*d.margin;
+    const currentCoupon=s.month-d.month>=36?Math.max(d.coupon,usdRate(s)+s.spread+.025):d.coupon;
+    const pretax=d.ebitda*.82-d.debt*currentCoupon;
+    const fcf=(pretax-Math.max(0,pretax)*.25-d.rev*.012)/12;
+    d.buffer+=fcf;
+    if(d.buffer>d.price*.015&&d.debt>0){
+      const pay=Math.min(d.debt,(d.buffer-d.price*.015)*.65);
+      d.debt-=pay;d.buffer-=pay;
+    }
+    if(d.buffer<0){f.status='Defaulted';sellBuyout(s,d,'Restructuring',0);prestige(s,-3);}
+  }
+}
+function stockScore(s,f,style) {
+  const mid=f.history[Math.max(0,f.history.length-5)];
+  const value=clamp(fairValue(s,f)/f.price-1,-.7,2);
+  const momentum=clamp(f.price/mid-1,-.65,2);
+  return style==='Value'?value+f.margin*.33:style==='Momentum'?momentum+value*.13:style==='Macro'?
+    SECTORS[f.sector].oil*(s.oil-77)/73+(s.macro[f.region].gdp-REGIONS[f.region].gdp)*SECTORS[f.sector].beta*6+value*.32 : value*.57+momentum*.43-f.debt/f.rev*.10;
+}
+function rankStocks(s,style) { return live(s).sort((a,b)=>stockScore(s,b,style)-stockScore(s,a,style)); }
+function rivalStep(s) {
+  for(const [i,r] of s.rivals.entries()){
+    r.nav=r.cash+sum(Object.entries(r.h).map(([id,n])=>cf(s,id).price*n));
+    r.return=r.nav/r.capital-1;
+    if((s.month+i)%r.pace!==0) continue;
+    const picks=rankStocks(s,r.style).slice(0,r.style==='Balanced'?8:5);
+    const weight=clamp((r.style==='Macro'?.67:.88)-s.risk*.23,.27,.94)/Math.max(1,picks.length);
+    const selected=new Set(picks.map(f=>f.id));
+    const changes=live(s).map(f=>({f,qty:Math.floor(((selected.has(f.id)?r.nav*weight/f.price:0)-(r.h[f.id]||0))*.52)}));
+    for(const {f,qty} of changes.sort((a,b)=>a.qty-b.qty)){
+      const room=Math.max(0,publicFloat(s,f)-Math.ceil(f.shares*.15));
+      const delta=clamp(qty,-(r.h[f.id]||0),Math.min(room,Math.floor(r.cash/(f.price*1.0006))));
+      if(delta===0)continue;
+      r.h[f.id]=(r.h[f.id]||0)+delta;if(r.h[f.id]===0)delete r.h[f.id];
+      r.cash-=delta*f.price+Math.abs(delta)*f.price*.0006;
+      f.impulse+=clamp(delta/f.shares*.42,-.035,.035);
+    }
+    r.last=picks.length?`Accumulating ${picks.slice(0,2).map(f=>f.id).join(' / ')}`:'Holding cash';
+    const open=s.opportunities.filter(o=>o.status==='Open'&&s.month-o.month>=1).sort((a,b)=>(b.fee/(b.difficulty+.5))-(a.fee/(a.difficulty+.5)));
+    if(open.length&&rand(s)<.20+s.risk*.07){
+      const o=open[0];
+      takeMandate(s,o,r);
+      const fee=o.fee;
+      o.result=rand(s)<clamp(.64-o.difficulty*.25-s.risk*.23,.14,.66)&& completeCorporate(s,o)?'Closed':'Failed';
+      if(o.result==='Closed'){r.cash+=fee*.25;r.fees+=fee;news(s,'STREET',`${r.name} closes ${o.target} ${o.kind}`);}
+    }
+    if(r.style==='Value'&&s.month%6===0){
+      const pool=s.firms.filter(f=>f.status==='Private').sort((a,b)=>creditRisk(s,a)-creditRisk(s,b));
+      const f=pool[0];
+      if(f&&pool.length>=4&&s.risk<.47&&rand(s)<.42){
+        const check=fairValue(s,f)*f.shares*.34;
+        if(r.cash>check*1.8){
+          r.cash-=check;r.acquisitions++;r.last=`Acquired ${f.id} for its sponsor book`;
+          r.sponsors??=[];r.sponsors.push({id:f.id,cost:check,month:s.month,end:s.month+24});f.status='Rival-owned';
+          for(const o of s.opportunities.filter(o=>o.target===f.id&&o.status==='Open'))o.status='Expired';
+          for(const d of s.mandates.filter(d=>d.target===f.id&&!d.result))finishMandate(s,d,'Cancelled');
+          news(s,'STREET',`${r.name} takes ${f.id} private`);
+        }
+      }
+    }
+  }
+  for(const r of s.rivals){
+    for(const deal of (r.sponsors||[])){
+      if(deal.end>s.month) continue;
+      const f=cf(s,deal.id);
+      r.cash+=deal.cost*clamp(1.19+(s.macro[f.region].gdp-.02)*4-s.risk*.45,.56,1.65);
+      f.status='Private'; f.rev*=1.07;
+      news(s,'STREET',`${r.name} exits ${f.id}`);
+    }
+    r.sponsors=(r.sponsors||[]).filter(d=>d.end>s.month);
+    r.nav=r.cash+sum(Object.entries(r.h).map(([id,n])=>cf(s,id).price*n))+sum(r.sponsors.map(d=>d.cost));
+    r.return=r.nav/r.capital-1;
+  }
+}
+function fundWeights(s,strategy,equity,hedge) {
+  const ids=rankStocks(s,strategy).slice(0,strategy==='Balanced'?10:6).map(f=>f.id);
+  return {ids,equity:ids.length?equity:0,hedge};
+}
+function launchFund(s,strategy) {
+  choose(strategy,STYLES);
+  requireThat(!s.fund,'A fund is already active.');
+  requireThat(s.player.rep>=25,'Requires 25 reputation.');
+  actionCost(s,32,110000);
+  const seed=100000,aum=4000000;
+  s.fund={strategy,allocation:75,hedge:0,units:seed,totalUnits:aum,unitPrice:1,index:1,hwm:1,aum,fees:0,flows:0,
+    ...fundWeights(s,strategy,75,0),feeRate:.012,carried:0,history:[aum],performance:[1],flowHistory:[0]};
+  news(s,'FUND','Fund launch has closed','Outside LPs have committed $3.9M alongside your $100K seed.');
+  activity(s,'Fund seed and setup costs',-110000);
+}
+function allocateFund(s,strategy,equity,hedge) {
+  choose(strategy,STYLES); equity=whole(equity,0,100); hedge=whole(hedge,0,50);
+  requireThat(s.fund,'Launch a fund first.');
+  requireThat(hedge<=equity,'The hedge cannot exceed equity exposure.');
+  const f=s.fund;
+  requireThat(f.strategy!==strategy||f.allocation!==equity||f.hedge!==hedge,'This allocation is already active.');
+  actionCost(s,12);
+  const cost=f.aum*(Math.abs(f.allocation-equity)*.000007+Math.abs(f.hedge-hedge)*.000004+(f.strategy!==strategy?.0007:0));
+  f.unitPrice-=cost/f.totalUnits;f.aum-=cost;
+  Object.assign(f,{strategy,allocation:equity,...fundWeights(s,strategy,equity,hedge)});
+  activity(s,'Updated fund allocation');
+}
+function fundStake(s,verb,amount) {
+  choose(verb,['Subscribe','Redeem']);
+  const f=s.fund;requireThat(f,'Launch a fund first.');
+  amount=whole(amount,1000,1000000000);
+  const units=amount/f.unitPrice;
+  if(verb==='Subscribe'){actionCost(s,0,amount);f.units+=units;f.totalUnits+=units;}
+  else{
+    requireThat(units<=f.units+1e-9,'Insufficient personal fund equity.');
+    f.units=Math.max(0,f.units-units);f.totalUnits-=units;s.player.cash+=amount;
+  }
+  f.aum=f.totalUnits*f.unitPrice;
+  activity(s,`${verb} fund units`,verb==='Subscribe'?-amount:amount);
+}
+function fundStep(s,benchmark,returns) {
+  const f=s.fund;
+  if(!f)return;
+  const equity=average(f.ids.map(id=>returns.get(id)||0));
+  const gross=f.equity/100*equity+(1-f.equity/100)*usdRate(s)/12-f.hedge/100*benchmark-(f.hedge?f.hedge/100*.0008:0);
+  const fees=f.aum*f.feeRate/12;
+  let next=f.unitPrice*(1+gross)-fees/f.totalUnits;
+  const carry=s.month%12===0?Math.max(0,next-f.hwm)*.15*f.totalUnits:0;
+  next-=carry/f.totalUnits;f.unitPrice=next;
+  if(s.month%12===0)f.hwm=Math.max(f.hwm,next);
+  f.index*=1+benchmark;f.fees+=fees;f.carried+=carry;s.player.cash+=fees*.35+carry*.50;
+  const peer=average(s.rivals.map(r=>r.return));
+  const n=clamp((gross-benchmark)*1.20+(s.player.rep-30)*.00018+(next-f.index)*.004-peer*.0025-s.risk*.009,-.045,.038);
+  const freeUnits=f.totalUnits-f.units;
+  const flow=freeUnits*next*n;
+  f.totalUnits+=flow/next;f.flows+=flow;f.aum=f.totalUnits*f.unitPrice;
+  append(f.history,f.aum);append(f.performance,f.unitPrice);append(f.flowHistory,flow);
+  Object.assign(f,fundWeights(s,f.strategy,f.allocation,f.hedge));
+}
+function promote(s) {
+  const p=s.player, req=PROMOTIONS[p.rank];
+  requireThat(req,'Top rank already reached.');
+  requireThat(p.xp>=req[0]&&p.rep>=req[1]&&p.closed>=req[2],'Promotion requirements have not been met.');
+  p.rank++;news(s,'CAREER',`Promoted to ${RANKS[p.rank]}`);
+}
+function train(s,track) {
+  choose(track,Object.keys(s.player.tracks));
+  requireThat(s.player.lastTraining!==s.month,'One training session per month.');
+  actionCost(s,20,1000);
+  s.player.lastTraining=s.month;s.player.tracks[track]+=4;s.player.xp+=9;prestige(s,1);
+  activity(s,`Completed ${track.toLowerCase()} training`,-1000);
+}
+function specialize(s,track) {
+  choose(track,Object.keys(s.player.tracks));
+  requireThat(s.player.tracks[track]>=12,'Requires 12 skill points in the chosen track.');
+  requireThat(s.player.specialty!==track,'This is your current specialty.');
+  actionCost(s,15);
+  s.player.specialty=track;news(s,'CAREER',`Specialized in ${track}`);
+}
+function publish(s,id,view) {
+  choose(view,['Outperform','Neutral','Underperform']);
+  const f=cf(s,id);requireThat(f?.status==='Listed','Coverage requires a listed company.');
+  requireThat(!f.coverage||f.coverage.month+3<=s.month,'You can refresh this coverage after three months.');
+  actionCost(s,s.player.specialty==='Research'?12:18);
+  f.coverage={month:s.month,view,price:f.price,index:s.index,assessed:false};
+  s.player.tracks.Research+=3;s.player.xp+=7;prestige(s,1);
+  activity(s,`Published ${id} · ${view}`);
+}
+function evaluateResearch(s) {
+  for(const f of s.firms){
+    const c=f.coverage;
+    if(!c||c.assessed||s.month<c.month+3)continue;
+    const relative=f.price/c.price-s.index/c.index;
+    c.assessed=true;c.relative=relative;
+    const win=c.view==='Outperform'?relative>.015:c.view==='Underperform'?relative<-.015:Math.abs(relative)<=.035;
+    prestige(s,win?2:-1);
+    s.player.xp+=win?6:1;
+    activity(s,`${f.id} coverage ${win?'validated':'missed'} at 3M`);
+  }
+}
+
+function setDelegation(s,id,mode) {
+  const d=s.mandates.find(d=>d.id===id&&!d.result);
+  requireThat(d,'Mandate is unavailable.');
+  requireThat(s.player.rank>=2,'Delegation unlocks at Vice President.');
+  choose(mode,['Standard','Deep diligence','Manual']);
+  d.delegated=mode==='Manual'?null:mode;
+}
+function delegatedStep(s) {
+  for(const d of s.mandates.filter(d=>!d.result&&d.delegated&&d.ready<=s.month)){
+    const cost=(d.delegated==='Deep diligence'?30:18)-(s.player.specialty==='Banking'?4:0);
+    const retainer=d.delegated==='Deep diligence'?3600:1800;
+    if(s.player.energy<cost||s.player.cash<retainer)continue;
+    actionCost(s,0,retainer);
+    activity(s,`Delegated execution · ${d.target}`,-retainer);
+    executeDeal(s,d.id,d.delegated);
+  }
+}
+const POLICIES=['Special dividend','Share repurchase','Debt reduction','Reinvestment'];
+function ownership(s,id) {
+  const f=cf(s,id);
+  return f?(s.player.shares[id]||0)/f.shares:0;
+}
+function campaignQuote(s,id,policy) {
+  choose(policy,POLICIES);
+  const f=cf(s,id);
+  requireThat(f?.status==='Listed','Campaigns require a listed issuer.');
+  const stake=ownership(s,id);
+  const threshold=s.player.rep>=50?.025:.05;
+  const excess=Math.max(0,f.cash-f.rev*.13);
+  const amount=policy==='Special dividend'?excess*.48:policy==='Share repurchase'?
+    Math.min(excess*.55,publicFloat(s,f)*f.price*.75,f.shares*f.price*.055):policy==='Debt reduction'?Math.min(f.debt,excess*.65):excess*.35;
+  const conviction=clamp(amount/Math.max(1,f.rev*.08),0,1);
+  const support=clamp(.27+stake*1.6+s.player.rep*.002+conviction*.16+(policy==='Debt reduction'?s.risk*.19:policy==='Reinvestment'?-s.risk*.18:0),.14,.96);
+  const cost=Math.max(6000,Math.min(80000,f.price*f.shares*.00028));
+  return {stake,threshold,amount,support,cost};
+}
+function startCampaign(s,id,policy) {
+  const q=campaignQuote(s,id,policy);
+  requireThat(q.stake>=q.threshold,'Your ownership is below the campaign threshold.');
+  requireThat(q.amount>0,'The company has no available financing for this proposal.');
+  requireThat(!s.campaigns.some(c=>c.target===id&&(c.status==='Voting'||s.month-c.month<12)),'A new campaign can start 12 months after the prior filing.');
+  actionCost(s,26,q.cost);
+  s.campaigns.unshift({id:s.next++,target:id,policy,month:s.month,end:s.month+2,status:'Voting',amount:0});
+  news(s,'GOVERNANCE',`${id} proxy campaign filed`,policy);
+  activity(s,`Filed ${id} proxy proposal`,-q.cost);
+}
+function campaignStep(s) {
+  for(const c of s.campaigns.filter(c=>c.status==='Voting'&&c.end<=s.month)){
+    const q=campaignQuote(s,c.target,c.policy), f=cf(s,c.target);
+    const passed=q.stake>=q.threshold&&q.amount>0&&rand(s)<q.support;
+    c.status=passed?'Approved':'Rejected';
+    if(passed){
+      let spend=q.amount;
+      const oldShares=f.shares;
+      if(c.policy==='Share repurchase'){
+        const count=Math.floor(spend/f.price);
+        spend=count*f.price;f.shares-=count;f.book-=spend;
+      }else if(c.policy==='Special dividend'){
+        const value=spend/oldShares;
+        s.player.cash+=(s.player.shares[f.id]||0)*value;
+        for(const r of s.rivals)r.cash+=(r.h[f.id]||0)*value;
+        f.book-=spend;f.price=Math.max(.03,f.price-value);
+        activity(s,`Special dividend · ${f.id}`,(s.player.shares[f.id]||0)*value);
+      }else if(c.policy==='Debt reduction') f.debt-=spend;
+      else {
+        f.plant+=spend;f.baseGrowth=clamp(f.baseGrowth+spend/f.rev*.21,-.025,.125);
+      }
+      f.cash-=spend;c.amount=spend;f.history[f.history.length-1]=f.price;
+      s.player.record.boardWins++;prestige(s,2);s.player.xp+=10;
+    }else prestige(s,-1);
+    news(s,'GOVERNANCE',`${c.target} proposal ${c.status.toLowerCase()}`,c.policy);
+  }
+  s.campaigns=s.campaigns.filter(c=>c.status==='Voting'||c.month>s.month-120);
+}
+
+function record(s) {
+  const nav=worth(s);
+  s.player.record.peak=Math.max(s.player.record.peak,nav);
+  const point={month:s.month,nav,index:s.index,oil:s.oil,spread:s.spread,macro:structuredClone(s.macro)};
+  if(s.timeline.at(-1)?.month===s.month)s.timeline[s.timeline.length-1]=point;
+  else append(s.timeline,point);
+}
+function advance(s,n=1) {
+  n=whole(n,1,120);
+  for(let i=0;i<n;i++){
+    s.month++;
+    const previous=new Map(live(s).map(f=>[f.id,{price:f.price,shares:f.shares}]));
+    macroStep(s);companyEvent(s);
+    for(const f of s.firms)firmStep(s,f);
+    for(const d of s.mandates.filter(d=>!d.result&&d.deadline<s.month))finishMandate(s,d,'Expired');
+    campaignStep(s);rivalStep(s);
+    const returns=new Map([...previous].map(([id,v])=>{
+      const f=cf(s,id);
+      const special=sum(s.campaigns.filter(c=>c.target===id&&c.policy==='Special dividend'&&c.end===s.month).map(c=>c.amount));
+      const div=(f.status==='Defaulted'?0:f.last.dividend)+special;
+      return [id,clamp((f.price+div/v.shares)/v.price-1,-1,2)];
+    }));
+    const benchmark=average([...returns.values()]);
+    s.index*=1+benchmark;
+    creditStep(s); derivativeStep(s); orderStep(s); peStep(s); fundStep(s,benchmark,returns);evaluateResearch(s);
+    addListingPipeline(s);
+    if(live(s).length<23&&s.month%3===0){
+      const target=s.firms.find(f=>f.status==='Private'&&!s.mandates.some(d=>!d.result&&d.target===f.id));
+      if(target){
+        completeCorporate(s,{kind:'IPO',target:target.id,value:target.price*target.shares*.22});
+        for(const o of s.opportunities.filter(o=>o.target===target.id&&o.status==='Open'))o.status='Expired';
+        news(s,'COMPANIES',`${target.id} begins trading`,'A syndicate completes the public offering.');
+      }
+    }
+    refreshMandates(s);
+    const p=s.player;
+    p.cash=Math.max(0,p.cash+SALARIES[p.rank]-3800);p.energy=100; p.xp+=3;
+    delegatedStep(s);
+    record(s);
+  }
+}
+function checksum(raw) {
+  let hash=2166136261;
+  for(let i=0;i<raw.length;i++)hash=Math.imul(hash^raw.charCodeAt(i),16777619);
+  return (hash>>>0).toString(16).padStart(8,'0');
+}
+function encode(s) {
+  const payload=JSON.stringify(s);
+  return JSON.stringify({format:'wall-street-empire',version:5,checksum:checksum(payload),payload});
+}
+const badSave = 'Save validation failed.';
+function validate(s) {
+  const assert=ok=>requireThat(ok,badSave);
+  const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  const num=(x,min=-1e18,max=1e18)=>assert(typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max);
+  const int=(x,min=0,max=1e9)=>{num(x,min,max);assert(Number.isSafeInteger(x));};
+  const str=x=>assert(typeof x==='string'&&x.length<=1000);
+  const arr=(x,max)=>assert(Array.isArray(x)&&x.length<=max);
+  const nonneg=(x,keys)=>keys.split(' ').forEach(k=>num(x[k],0));
+  const numeric=(x,keys)=>keys.split(' ').forEach(k=>num(x[k]));
+  const one=(x,list)=>assert(list.includes(x));
+  const id=x=>assert(typeof x==='string'&&/^[A-Z0-9-]{1,24}$/.test(x));
+  const unique=xs=>assert(new Set(xs).size===xs.length);
+  const eachFlow=x=>numeric(x,'rev ebitda da interest net capex cfo dividend');
+  const macro=x=>{
+    assert(obj(x));
+    for(const k of Object.keys(REGIONS)){const m=x[k];assert(obj(m));num(m.rate,0,.5);num(m.fx,.000001,1e4);num(m.prevFX,.000001,1e4);numeric(m,'inflation gdp unemployment');}
+  };
+  assert(obj(s)&&s.v===5);one(s.scenario,Object.keys(SCENARIOS));int(s.month);int(s.next,1);int(s.seed,0,4294967295);int(s.rng,0,4294967295);
+  num(s.index,.000001);num(s.oil,1,1000);num(s.spread,0,.5);num(s.risk,-.5,2);str(s.cycle);macro(s.macro);
+  arr(s.firms,3000);assert(s.firms.length>0);
+  for(const f of s.firms){
+    id(f.id);str(f.name);int(f.sector,0,SECTORS.length-1);one(f.region,Object.keys(REGIONS));
+    one(f.status,['Listed','Private','Defaulted','Acquired','Sponsored','Rival-owned']);
+    num(f.shares,1);nonneg(f,'price prev rev plant wc goodwill debt coupon exitPrice');
+    if(f.status==='Listed'||f.status==='Private') num(f.price,.000001);
+    numeric(f,'cash book margin baseMargin baseGrowth impulse');int(f.refinance);int(f.issueMonth,-120);int(f.lastAcquisition,-12,s.month);
+    eachFlow(f.last);eachFlow(f.quarter);
+    arr(f.history,241);assert(f.history.length>0);f.history.forEach(x=>num(x,0));
+    arr(f.reports,40);
+    for(const r of f.reports){int(r.month);eachFlow(r);numeric(r,'cash debt plant wc goodwill book shares');}
+    if(f.coverage!==null){
+      one(f.coverage.view,['Outperform','Neutral','Underperform']);int(f.coverage.month);
+      num(f.coverage.price,.000001);num(f.coverage.index,.000001);
+      assert(typeof f.coverage.assessed==='boolean');if(f.coverage.assessed)num(f.coverage.relative);
+    }
+  }
+  unique(s.firms.map(f=>f.id));
+  arr(s.credit,1000);unique(s.credit.map(b=>b.id));
+  for(const b of s.credit){
+    id(b.id);str(b.program);int(b.end,1);num(b.coupon,0,.6);num(b.recovery,0,1);
+    one(b.status,['Active','Matured','Defaulted']);if(b.issuer!==null)assert(cf(s,b.issuer));
+  }
+  const hold=(h,filter)=>{assert(obj(h));for(const [k,v] of Object.entries(h)){id(k);assert(filter(k));int(v,1,1e12);}};
+  const p=s.player;assert(obj(p));num(p.cash,0);int(p.rank,0,5);num(p.rep,0,100);int(p.energy,0,100);int(p.xp);int(p.closed);
+  one(p.specialty,['Generalist','Banking','Research','Investing']);
+  for(const k of ['Banking','Research','Investing'])int(p.tracks[k]);
+  if(p.lastTraining!==undefined)int(p.lastTraining);
+  int(p.record.orders);int(p.record.closed);int(p.record.exits);int(p.record.boardWins);num(p.record.peak,0);
+  const listed=k=>cf(s,k)?.status==='Listed';
+  hold(p.shares,listed);hold(p.fx,k=>['EU','JP'].includes(k));hold(p.bonds,k=>bond(s,k)?.status==='Active');
+  arr(p.derivatives,40);unique(p.derivatives.map(d=>d.id));
+  for(const d of p.derivatives){
+    int(d.id,1);one(d.kind,['Future','Call','Put']);one(d.side,d.kind==='Future'?['Long','Short']:['Long']);
+    assert(['WSE','WTI','EUR','JPY'].includes(d.asset)||listed(d.asset));int(d.qty,1,10000);int(d.end,s.month+1);
+    assert(d.settlement===null&&d.mult===multiplier(d.asset));nonneg(d,'strike margin last paid');num(d.variation);
+  }
+  arr(s.rivals,4);assert(s.rivals.length===4);
+  for(const r of s.rivals){
+    one(r.style,STYLES);str(r.name);str(r.last);hold(r.h,listed);nonneg(r,'cash nav fees');num(r.capital,1);num(r.return);int(r.pace,1,12);int(r.mandates);int(r.acquisitions);
+    arr(r.sponsors||[],30);for(const a of r.sponsors||[]){assert(cf(s,a.id)?.status==='Rival-owned');num(a.cost,0);int(a.month);int(a.end);}
+  }
+  for(const collection of [s.opportunities,s.mandates]){
+    arr(collection,2000);unique(collection.map(d=>d.id));
+    for(const d of collection){
+      int(d.id,1);one(d.kind,MANDATES);assert(cf(s,d.target));if(d.buyer!==null)assert(cf(s,d.buyer));
+      int(d.month);int(d.end);nonneg(d,'value fee difficulty premium');one(d.status,['Open','Won','Rival','Expired']);
+      if(d.rival!==null)str(d.rival);
+      if(collection===s.mandates){
+        int(d.stage,0,3);int(d.quality,0,7);int(d.ready);int(d.deadline);num(d.bonus,0);
+        one(d.result,[null,'Cancelled','Expired','Closed','Failed']);one(d.delegated,[null,'Standard','Deep diligence']);if(d.completion!==null)int(d.completion);
+      }
+    }
+  }
+  arr(s.buyouts,8);unique(s.buyouts.map(d=>d.id));
+  for(const d of s.buyouts){
+    int(d.id,1);assert(cf(s,d.target)?.status==='Sponsored');int(d.month);int(d.lastPlan,-1);int(d.improvements);
+    nonneg(d,'price entry rev debt stake coupon originalDebt basis buffer growth efficiency');num(d.ebitda);num(d.margin);num(d.basis,1);num(d.stake,.001,1);
+    arr(d.capital,1000);assert(d.capital.length>0);for(const c of d.capital){int(c.month);num(c.cost,0);}
+  }
+  arr(s.exits,70);for(const d of s.exits){assert(cf(s,d.target));str(d.route);int(d.month);nonneg(d,'basis value');if(d.irr!==null)num(d.irr);}
+  if(s.fund!==null){
+    const f=s.fund;one(f.strategy,STYLES);int(f.allocation,0,100);int(f.equity,0,100);int(f.hedge,0,f.equity);
+    arr(f.ids,20);f.ids.forEach(x=>assert(cf(s,x)));nonneg(f,'units aum fees feeRate carried');num(f.totalUnits,f.units);num(f.unitPrice,.0000001);num(f.hwm,.0000001);num(f.index,.0000001);num(f.flows);
+    for(const h of [f.history,f.performance,f.flowHistory]){arr(h,241);h.forEach(x=>num(x));}
+  }
+  arr(s.orders,1000);unique(s.orders.map(o=>o.id));
+  for(const o of s.orders){int(o.id,1);one(o.kind,['Equities']);one(o.side,['Buy','Sell']);assert(cf(s,o.asset));int(o.qty,1);num(o.limit,.01);int(o.month);int(o.end);one(o.status,['Open','Filled','Expired','Cancelled','Rejected']);}
+  arr(s.campaigns,1000);unique(s.campaigns.map(c=>c.id));
+  for(const c of s.campaigns){int(c.id,1);assert(cf(s,c.target));one(c.policy,POLICIES);int(c.month);int(c.end);one(c.status,['Voting','Approved','Rejected','Cancelled']);num(c.amount,0);}
+  for(const f of live(s))assert((p.shares[f.id]||0)+sum(s.rivals.map(r=>r.h[f.id]||0))<=f.shares+.000001);
+  arr(s.timeline,241);assert(s.timeline.length>0&&s.timeline.at(-1).month===s.month);
+  for(const t of s.timeline){int(t.month);nonneg(t,'nav index oil spread');macro(t.macro);}
+  arr(s.news,150);for(const n of s.news){int(n.month);str(n.tag);str(n.title);str(n.body);}
+  arr(s.ledger,220);for(const a of s.ledger){int(a.month);str(a.title);num(a.amount);}
+  return s;
+}
+function migrateV4(old) {
+  requireThat(old?.v===4&&typeof old.cash==='number'&&Number.isFinite(old.cash)&&old.cash>=0&&old.cash<=1e13&&Array.isArray(old.firms),'Invalid V4 save.');
+  const s=initial((old.seed>>>0)||1), p=s.player;
+  const safe=(x,f,min,max)=>typeof x==='number'&&Number.isFinite(x)?clamp(x,min,max):f;
+  s.month=Math.floor(safe(old.month,0,0,12000));
+  for(const f of s.firms){
+    const prior=old.firms.find(x=>x?.id===f.id);
+    if(prior){
+      f.price=safe(prior.p,f.price,.03,1e7);f.prev=safe(prior.prev,f.price,.03,1e7);
+      f.history=Array.isArray(prior.history)?prior.history.slice(-241).filter(x=>typeof x==='number'&&Number.isFinite(x)&&x>0):[];
+      if(!f.history.length)f.history=[f.price];
+      f.rev=safe(prior.rev,f.rev,100,1e15);f.cash=safe(prior.cash,f.cash,0,1e15);
+      f.debt=safe(prior.debt,f.debt,0,1e15);f.shares=safe(prior.shares,f.shares,1,1e12);
+      f.plant=f.rev*.42;f.wc=f.rev*.11;f.book=assets(f)-f.debt;
+      f.margin=safe(prior.margin,f.margin,-.06,.36);f.baseMargin=f.margin;
+    }
+    f.refinance+=s.month;
+  }
+  p.cash=old.cash;p.rank=Math.floor(safe(old.rank,0,0,5));p.xp=Math.floor(safe(old.xp,0,0,1e8));p.rep=safe(old.rep,10,0,100);
+  p.closed=Math.floor(safe(old.completed,0,0,1e8));p.energy=Math.floor(safe(old.energy,100,0,100));
+  for(const f of live(s)){
+    const n=old.hold&&own(old.hold,f.id)?Math.floor(safe(old.hold[f.id],0,0,Math.floor(f.shares))):0;
+    if(n)p.shares[f.id]=n;
+  }
+  const us=s.macro.US;
+  us.gdp=safe(old.gdp,us.gdp,-.085,.075);us.inflation=safe(old.infl,us.inflation,-.015,.115);
+  us.rate=safe(old.rate,us.rate,0,.15);us.unemployment=safe(old.unemp,us.unemployment,.019,.18);
+  s.oil=safe(old.oil,s.oil,30,166);s.index=safe(old.bench,100,.01,1e13)*10;s.cycle=cycleName(s);
+  const transfers=Array.isArray(old.pe)?sum(old.pe.slice(0,100).map(d=>Math.max(0,safe(d?.ebitda,0,0,1e13)*safe(d?.mult,0,0,100)-safe(d?.debt,0,0,1e13))*safe(d?.stake,0,0,1))):0;
+  const stake=safe(old.fund?.nav,0,0,1e13)*.02;
+  p.cash+=transfers+stake;
+  s.credit=[];refreshBonds(s,true);
+  if(Array.isArray(old.bonds)){
+    for(const b of old.bonds.slice(0,100)){
+      const face=safe(b?.face,0,0,1e12), remaining=Math.floor(safe(b?.end,s.month,s.month,s.month+360)-s.month);
+      const y=Math.max(.001,us.rate+safe(b?.spread,0,0,.2)), coupon=safe(b?.coupon,y,0,.5);
+      const n=remaining/12, disc=(1+y)**-n;
+      p.cash+=face*(disc+coupon/y*(1-disc));
+    }
+  }
+  s.opportunities=[];refreshMandates(s);s.news=[];s.timeline=[];
+  news(s,'SYSTEM','V4 game imported','Cash, listed equity and career progress were carried forward. Legacy bonds, PE and fund stakes were converted to cash; mandates have been regenerated.');
+  record(s);
+  return validate(s);
+}
+function decode(raw) {
+  requireThat(typeof raw==='string'&&raw.length>0&&raw.length<24000000,'Save file is empty or too large.');
+  const reviver=(k,v)=>{requireThat(!['__proto__','prototype','constructor'].includes(k),badSave);return v;};
+  const x=JSON.parse(raw,reviver);
+  if(x?.v===4)return migrateV4(x);
+  requireThat(x?.format==='wall-street-empire'&&x.version===5,'Unsupported save version.');
+  requireThat(typeof x.payload==='string'&&x.checksum===checksum(x.payload),'The save checksum does not match.');
+  return validate(JSON.parse(x.payload,reviver));
+}
+
+const api={initial,advance,validate,decode,encode,checksum,migrateV4,worth,fiscal,positions,fairValue,creditRisk,yieldToMaturity,bondPrice,refreshBonds,marketQuote,order,cancelOrder,derivativeQuote,derivativeMark,underlying,openDerivative,closeDerivative,derivativeStep,pitch,dealOdds,executeDeal,completeCorporate,acquirePE,improvePE,exitPE,peTerms,peValue,peExitQuote,irr,launchFund,allocateFund,fundStake,fundStep,publish,promote,train,specialize,cf,live,retire,assets,orderStep,creditStep,macroStep,firmStep,stockScore,refreshMandates,peStep,publicFloat,ownership,campaignQuote,startCampaign,setDelegation}; if(typeof module==='object'&&module.exports)module.exports=api;else root.WSE=api;
+})(globalThis);
+</script>
+<script>(function(){
+'use strict';
+const E=window.WSE;
+const $=id=>document.getElementById(id);
+const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const compact=new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2});
+const dollar=x=>money.format(x);
+const short=x=>x<0?'−$'+compact.format(-x):'$'+compact.format(x);
+const price=x=>'$'+Number(x).toFixed(x<.1?5:x<2?4:2);
+const number=(x,n=2)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const percent=(x,n=2)=>number(x*100,n)+'%';
+const signed=(x,n=2)=>(x>0?'+':'')+percent(x,n);
+const color=x=>x>0?'up':x<0?'down':'muted';
+const chg=x=>`<span class="${color(x)} mono">${signed(x)}</span>`;
+const sectors=['Technology','Industrials','Consumer','Financials','Energy','Healthcare'];
+const regions={US:'United States',EU:'Euro Area',JP:'Japan'};
+const ranks=['Analyst','Associate','Vice President','Director','Managing Director','Founder'];
+const salaries=[9000,15000,25000,38000,60000,0];
+const prompts=[[35,14,0],[85,22,1],[155,34,2],[245,48,4],[360,65,6]];
+const styles=['Value','Momentum','Macro','Balanced'];
+const scenarios={baseline:['Soft Landing','Balanced rates and a broad deal market.'],inflation:['Inflation Breakout','Elevated rates and expensive leverage.'],crunch:['Credit Crunch','Weak demand and wide credit spreads.'],sponsor:['Independent Sponsor','Director start with $2.5M.']};
+const nav=[
+  ['TERMINAL',[['Overview','◈','Command Center'],['Markets','⌁','Markets'],['Portfolio','◔','Portfolio'],['Research','≡','Company Research'],['Economy','◎','Macro Dashboard']]],
+  ['FRANCHISE',[['Banking','▦','Investment Banking'],['Private Equity','◇','Private Equity'],['Funds','◒','Asset Management'],['Rivals','⇄','Competitors'],['Career','↗','Career']]],
+  ['SYSTEM',[['Saves','▣','Save Manager'],['Guide','?','Field Guide']]],
+];
+const accessiblePageNames=nav.flatMap(([,list])=>list.map(([id])=>id));
+const STORE='wall-street-empire-v5';
+let S,storageNotice='',page='Overview',market='Equities',symbol='NOVA',bondID='UST2-0',fxID='EU',research='NOVA',region='US',range=24;
+let sectorFilter='All',search='',marketSort='Symbol',newsFilter='All',derivativeKind='Put',derivativeAsset='WSE',schemaVersion=1;
+let timer,confirmation,charts=[],renderId=0;
+try{
+  const raw=localStorage.getItem(STORE+'.auto');
+  S=raw?E.decode(raw):E.initial(20271211);
+}catch{
+  try{
+    const previous=localStorage.getItem(STORE+'.previous');
+    S=previous?E.decode(previous):E.initial(20271211);
+    storageNotice=previous?'Recovered previous autosave':'New session · autosave unavailable or unreadable';
+  }catch{S=E.initial(20271211);storageNotice='New session · autosave unavailable';}
+}
+function notify(message,error=false){
+  const el=$('notice');clearTimeout(timer);el.textContent=message;el.className=error?'show error':'show';
+  timer=setTimeout(()=>{el.className='';},4500);
+}
+function autoSave(){
+  try{
+    const key=STORE+'.auto', raw=E.encode(S), old=localStorage.getItem(key);
+    localStorage.setItem(key,raw);
+    storageNotice='Autosaved locally';
+    if(old&&old!==raw&&S.month%3===0){
+      try{E.decode(old);localStorage.setItem(STORE+'.previous',old);}catch{}
+    }
+  }catch{storageNotice='Autosave unavailable · export a backup';}
+}
+const button=(label,action,args={},style='')=>`<button type="button" class="${style}" data-do="${escape(action)}" ${Object.entries(args).map(([k,v])=>`data-${k}="${escape(v)}"`).join(' ')}>${escape(label)}</button>`;
+const link=(text,id=page)=>button(text,'route',{page:id},'link');
+const tag=(text,tone='')=>`<span class="tag ${tone}">${escape(text)}</span>`;
+const empty=(message='No positions or activity to display.')=>`<div class="empty">${escape(message)}</div>`;
+const field=(id,label,item,full=false)=>`<div class="field ${full?'full':''}"><label for="${id}">${escape(label)}</label>${item}</div>`;
+function select(id,options,selected){
+  return `<select id="${id}" aria-label="${escape(id.replaceAll('-',' '))}">${options.map(x=>{const [v,t]=Array.isArray(x)?x:[x,x];return `<option value="${escape(v)}"${String(v)===String(selected)?' selected':''}>${escape(t)}</option>`;}).join('')}</select>`;
+}
+const inp=(id,value,min=1,max=1000000000,step=1)=>`<input type="number" id="${id}" value="${escape(value)}" min="${min}" max="${max}" step="${step}" inputmode="decimal" required>`;
+const kv=pairs=>`<dl class="kv">${pairs.map(([k,v])=>`<div><dt>${escape(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const metrics=(...items)=>`<div class="metrics">${items.map(([label,value,detail='',icon=''])=>`<div class="metric"><div class="metric-label">${escape(label)}</div><span class="metric-glyph" aria-hidden="true">${escape(icon)}</span><div class="metric-value">${value}</div><div class="metric-caption">${detail}</div></div>`).join('')}</div>`;
+const panel=(title,body,{subtitle='',action='',wrapped=false,extra=''}={})=>`<section class="panel ${extra}"><header class="panel-head"><div><h2>${escape(title)}</h2>${subtitle?`<p>${escape(subtitle)}</p>`:''}</div>${action}</header>${wrapped?`<div class="panel-body">${body}</div>`:body}</section>`;
+function table(headers,rows,message){
+  if(!rows.length)return empty(message);
+  return `<div class="table-wrap"><table class="table"><thead><tr>${headers.map(h=>`<th scope="col">${escape(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(d=>`<td>${d}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const title=(label,name,description,action='')=>`<header class="page-title"><div><span class="eyebrow">${escape(label)}</span><h1>${escape(name)}</h1><p>${escape(description)}</p></div>${action}</header>`;
+const group=(items,act,selected,segments=false)=>`<div class="tabs ${segments?'segmented':''}">${items.map(([id,name])=>button(name,act,{value:id},selected===id?'selected':'')).join('')}</div>`;
+const compactFirm=(f,label=f?.id)=>f?button(label,'company',{id:f.id},'link'):'—';
+const identification=(id,name)=>`<div class="identity"><span class="symbol-icon">${escape(id)}</span><div><h3>${escape(name)}</h3></div></div>`;
+const availability=(enabled,markup)=>enabled?markup:markup.replace('<button ','<button disabled ');
+const metricSign=x=>`<span class="${color(x)}">${signed(x)}</span>`;
+const statusTag=x=>tag(x,['Closed','Listed','Filled','Active','Won'].includes(x)?'up':['Failed','Defaulted','Rejected','Cancelled'].includes(x)?'down':['Open','Private','Working'].includes(x)?'blue':'');
+const monthly=f=>f.price/Math.max(.03,f.prev)-1;
+const monthlyIndex=()=>S.index/(S.timeline.at(-2)?.index||S.index)-1;
+const stat=(x,y)=>y>0?number(x/y,1)+'×':'—';
+function rangeBtns(){
+  return group([[6,'6M'],[12,'1Y'],[24,'2Y'],[60,'5Y'],[240,'MAX']],'range',range);
+}
+const palette=['#68e4ba','#82abf0','#e9b573','#db9af3'];
+function chart(lines,{type='money',height='',useRange=true}={}){
+  const normalized=lines.map((l,i)=>({...l,color:l.color||palette[i%palette.length],values:l.values.slice(useRange?-range-1:-241)}));
+  const id='chart-'+charts.length;
+  charts.push({id,lines:normalized,type});
+  return `<div class="chart-wrap"><canvas role="img" aria-label="${escape(lines.map(l=>l.name).join(' and '))} chart" class="chart ${height}" id="${id}"></canvas><span class="chart-tip"></span></div><div class="chart-foot">${normalized.map(l=>`<span><i class="swatch" style="background:${l.color}"></i>${escape(l.name)}</span>`).join('')}</div>`;
+}
+function paint({id,lines,type}){
+  const canvas=$(id);if(!canvas)return;
+  const box=canvas.getBoundingClientRect(),w=box.width,h=box.height,dpr=window.devicePixelRatio||1;
+  if(w<40||h<40)return;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  const all=lines.flatMap(x=>x.values).filter(Number.isFinite);
+  if(!all.length)return;
+  const left=58,right=13,top=11,bottom=h-24,span=w-left-right;
+  const length=Math.max(1,...lines.map(x=>x.values.length)), high=Math.max(...all), low=Math.min(...all);
+  const pad=Math.max((high-low)*.14,Math.abs(high)*.005, .00001);
+  const highY=high+pad,lowY=low-pad;
+  const x=i=>left+(length===1?.50:i/(length-1))*span;
+  const y=v=>top+(highY-v)/(highY-lowY)*(bottom-top);
+  const fmt=v=>type==='percent'?percent(v,1):type==='price'?price(v):type==='plain'?number(v,0):short(v);
+  const tip=canvas.nextElementSibling;
+  function draw(index){
+    ctx.clearRect(0,0,w,h);ctx.font='10px Menlo, monospace';ctx.textBaseline='middle';
+    for(let i=0;i<5;i++){
+      const gy=top+i*(bottom-top)/4;
+      ctx.strokeStyle='#223143';ctx.beginPath();ctx.moveTo(left,gy);ctx.lineTo(w-right,gy);ctx.stroke();
+      ctx.textAlign='right';ctx.fillStyle='#a1b0c4';ctx.fillText(fmt(highY-(highY-lowY)*i/4),left-7,gy);
+    }
+    const first=Math.max(0,S.month-length+1);
+    for(let i=0;i<Math.min(length,5);i++){
+      const at=length<=5?i:Math.round(i*(length-1)/4);
+      ctx.textAlign=i===0&&length>1?'left':at===length-1&&length>1?'right':'center';ctx.fillStyle='#879ab2';
+      ctx.fillText(E.fiscal(first+at).slice(2),x(at),h-8);
+    }
+    for(const [series,l] of lines.entries()){
+      const shift=length-l.values.length;
+      const points=l.values.map((v,i)=>[x(i+shift),y(v)]);
+      if(!points.length)continue;
+      if(series===0&&points.length>1){
+        const gradient=ctx.createLinearGradient(0,top,0,bottom);gradient.addColorStop(0,l.color+'2e');gradient.addColorStop(1,l.color+'03');
+        ctx.beginPath();ctx.moveTo(points[0][0],bottom);for(const [px,py] of points)ctx.lineTo(px,py);
+        ctx.lineTo(points.at(-1)[0],bottom);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();
+      }
+      ctx.beginPath();points.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.lineWidth=1.8;ctx.strokeStyle=l.color;ctx.stroke();
+      const point=points[index===null?points.length-1:index-shift];
+      if(point){ctx.beginPath();ctx.arc(...point,3,0,2*Math.PI);ctx.fillStyle=l.color;ctx.fill();}
+    }
+    if(index!==null){ctx.strokeStyle='#68809a';ctx.beginPath();ctx.moveTo(x(index),top);ctx.lineTo(x(index),bottom);ctx.stroke();}
+  }
+  draw(null);
+  canvas.onpointermove=e=>{
+    const at=length===1?0:Math.max(0,Math.min(length-1,Math.round((e.offsetX-left)*(length-1)/span)));
+    draw(at);
+    tip.textContent=lines.map(l=>{const v=l.values.at(at-length);return l.values.length>=length-at?`${l.name} ${fmt(v)}`:'';}).filter(Boolean).join('  ·  ');
+    tip.style.display='block';tip.style.left=Math.max(5,Math.min(box.width-tip.offsetWidth-2,x(at)+13))+'px';tip.style.top='10px';
+  };
+  canvas.onpointerleave=()=>{tip.style.display='none';draw(null);};
+}
+function marketTape(){
+  const cells=[['WSE 1000',number(S.index),signed(monthlyIndex()),color(monthlyIndex())],
+    ['US RATE',percent(S.macro.US.rate),'',''],['EUR/USD',number(S.macro.EU.fx,4),signed(S.macro.EU.fx/S.macro.EU.prevFX-1),color(S.macro.EU.fx/S.macro.EU.prevFX-1)],
+    ['USD/JPY',number(1/S.macro.JP.fx),signed(S.macro.JP.prevFX/S.macro.JP.fx-1),color(S.macro.JP.prevFX/S.macro.JP.fx-1)],
+    ['WTI',price(S.oil),'',''],['CREDIT',number(S.spread*10000,0)+' bp','','amber']];
+  return cells.map(([k,v,d,c])=>`<div class="tape-cell"><span class="tape-label">${k}</span><b class="${!d?c:''}">${v}</b>${d?`<span class="${c}">${d}</span>`:''}</div>`).join('');
+}
+const feed=(items,detail=false)=>items.length?`<ul class="feed">${items.map(n=>`<li><div class="feed-top">${tag(n.tag,n.tag==='MACRO'?'amber':n.tag==='DEALS'?'blue':'')}${E.fiscal(n.month)}</div><b>${escape(n.title)}</b>${detail&&n.body?`<p>${escape(n.body)}</p>`:''}</li>`).join('')}</ul>`:empty('No headlines match this filter.');
+const rowFirm=f=>`${compactFirm(f)}<span class="subcell">${escape(f.name)}</span>`;
+const startHint=()=>S.month===0?panel('On your first day',`<p class="caption">Open a position, review a company, or pitch a mandate before advancing the calendar. You can explore each desk while time is paused.</p><div class="row">${link('Open Markets','Markets')} ${link('Read the Field Guide','Guide')}</div>`,{wrapped:true,extra:'section-gap'}):'';
+function overview(){
+  const nav=E.worth(S), p=S.player, last=S.timeline.at(-2)?.nav||nav;
+  const active=S.mandates.filter(d=>!d.result).length;
+  const all=E.live(S);
+  const quotes=[...all].sort((a,b)=>Math.abs(monthly(b))-Math.abs(monthly(a))||b.price-a.price).slice(0,6);
+  const t=title('COMMAND CENTER','Market Overview','Track your capital, the macro cycle and activity across the Street.',tag(S.cycle,S.risk>.45?'amber':'up'));
+  const m=metrics(['Net worth',short(nav),`${metricSign(nav/Math.max(1,last)-1)} vs. prior month`,'◈'],['Available cash',short(p.cash),`${percent(p.cash/Math.max(1,nav),0)} of net worth`,'$'],
+    ['WSE 1000',number(S.index),`${metricSign(monthlyIndex())} monthly total return`,'⌁'],['Live mandates',number(active,0),`${p.energy}/100 work capacity`,'▦']);
+  const series=S.timeline.map(t=>t.nav), benchmark=S.timeline.map(t=>t.index*S.timeline[0].nav/S.timeline[0].index);
+  const performance=panel('Portfolio trajectory',chart([{name:'Personal net worth',values:series},{name:'Index, rebased',values:benchmark}],{height:'tall'}),{subtitle:'USD · salary and business cash flows included',action:rangeBtns()});
+  const snapshot=panel('Macro dashboard',kv([['US policy rate',percent(S.macro.US.rate)],['US CPI inflation',percent(S.macro.US.inflation)],['US real GDP growth',percent(S.macro.US.gdp)],['US unemployment',percent(S.macro.US.unemployment)],['Credit spread',number(S.spread*10000,0)+' bp'],['WTI crude',price(S.oil)]]),{subtitle:'Current simulated month',wrapped:true,action:link('Open →','Economy')});
+  const news=panel('Street brief',feed(S.news.slice(0,5),true),{action:link('News desk →','Economy')});
+  const movers=panel('Equity movers',table(['Ticker','Last','1M'],quotes.map(f=>[rowFirm(f),price(f.price),chg(monthly(f))]),'No listed companies.'),{action:link('Markets →','Markets')});
+  return t+m+`<div class="two">${performance}${snapshot}</div><div class="two">${news}${movers}</div>`+startHint();
+}
+function marketRows(){
+  let firms=E.live(S).filter(f=>(sectorFilter==='All'||sectors[f.sector]===sectorFilter)&&`${f.id} ${f.name}`.toLowerCase().includes(search.toLowerCase()));
+  const sorting={Symbol:(a,b)=>a.id.localeCompare(b.id),Return:(a,b)=>monthly(b)-monthly(a),'Market cap':(a,b)=>b.price*b.shares-a.price*a.shares,Upside:(a,b)=>E.fairValue(S,b)/b.price-E.fairValue(S,a)/a.price};
+  return table(['Symbol','Last','1M','Model upside','Owned'],firms.sort(sorting[marketSort]).map(f=>[
+    `${button(f.id,'instrument',{id:f.id},'link')}<span class="subcell">${escape(f.name)} · ${sectors[f.sector]}</span>`,
+    price(f.price),chg(monthly(f)),chg(E.fairValue(S,f)/f.price-1),number(S.player.shares[f.id]||0,0),
+  ]),'No companies match your screen.');
+}
+function ticket(kind,id,name,subtitle,mark,hold){
+  return panel('Order ticket',`<div class="flex-spread">${identification(id,name)}${tag(subtitle,'blue')}</div>
+    <div class="quote-price">${price(mark)}</div><p class="caption">${number(hold,0)} units held · ${short(S.player.cash)} cash available</p>
+    <form id="trade-form" data-kind="${kind}" data-asset="${escape(id)}">
+      <div class="fields">
+       ${field('order-side','SIDE',select('order-side',['Buy','Sell'],'Buy'))}
+       ${field('order-size',kind==='Equities'?'SHARES':kind==='Bonds'?'BONDS ($1K FACE)':'FOREIGN UNITS',inp('order-size',kind==='Equities'?100:kind==='Bonds'?5:id==='JP'?100000:1000))}
+       ${kind==='Equities'?field('order-mode','ORDER TYPE',select('order-mode',['Market','Limit'],'Market'))+field('order-limit','LIMIT PRICE',`<input type="number" id="order-limit" value="${mark.toFixed(2)}" min=".01" max="100000000" step=".01" disabled>`):''}
+      </div>
+      <div id="order-preview" class="ticket-quote" aria-live="polite"></div>
+      <button class="primary btn-wide" type="submit" id="order-submit">Place order</button>
+    </form>`,{wrapped:true});
+}
+function updateTrade(){
+  const form=$('trade-form');if(!form)return;
+  const side=$('order-side').value, size=Number($('order-size').value), limit=$('order-limit'), isLimit=$('order-mode')?.value==='Limit';
+  if(limit)limit.disabled=!isLimit;
+  const output=$('order-preview'), submit=$('order-submit');
+  try{
+    if(!Number.isSafeInteger(size)||size<1||size>(form.dataset.kind==='FX'?1e9:1e7))throw Error('Enter a valid whole quantity.');
+    const q=E.marketQuote(S,form.dataset.kind,form.dataset.asset,side,size);
+    const work=isLimit&&(side==='Buy'?q.fill>Number(limit.value):q.fill<Number(limit.value));
+    const holdings=form.dataset.kind==='Equities'?S.player.shares:form.dataset.kind==='Bonds'?S.player.bonds:S.player.fx;
+    const floatOK=side!=='Buy'||form.dataset.kind!=='Equities'||E.publicFloat(S,E.cf(S,form.dataset.asset))>=size;
+    const ok=work||(floatOK&&(side==='Buy'||(holdings[form.dataset.asset]||0)>=size)&&S.player.cash+q.net>=0);
+    output.innerHTML=kv([['Estimated fill',price(q.fill)],['Commission',dollar(q.fee)],[side==='Buy'?'Estimated debit':'Estimated credit',dollar(Math.abs(q.net))]])+
+      (work?'<p class="caption">Working for six months. Cash and shares checked at fill.</p>':!ok?'<p class="down caption">Insufficient available cash, public float or settled units.</p>':'');
+    submit.disabled=!ok;submit.textContent=work?'Place limit order':`${side} ${number(size,0)}`;
+  }catch(error){output.textContent=error.message;submit.disabled=true;}
+}
+function activeCredit(){return S.credit.filter(b=>b.status==='Active');}
+function creditName(b){return b.issuer?E.cf(S,b.issuer).name:b.program==='UST2'?'US Treasury · 2Y':'US Treasury · 5Y';}
+function marketPage(){
+  const selected=group(['Equities','Bonds','FX','Derivatives'].map(x=>[x,x]),'market',market,true);
+  const top=title('CAPITAL MARKETS','Markets','Trade simulated instruments while the calendar is paused.',tag('MARKET OPEN','up'));
+  if(market==='Equities'){
+    const f=E.cf(S,symbol)?.status==='Listed'?E.cf(S,symbol):E.live(S)[0]; if(f)symbol=f.id;
+    const controls=`<div class="controls">${select('sector-filter',['All',...sectors],sectorFilter)}${select('market-sort',['Symbol','Return','Market cap','Upside'],marketSort)}<input class="search" id="market-search" type="search" aria-label="Search equities" placeholder="Find ticker or name" value="${escape(search)}"></div>`;
+    const screen=panel('Equity exchange',`<div id="screen-results">${marketRows()}</div>`,{subtitle:`${E.live(S).length} USD-settled listings`,action:controls});
+    const desk=f?`<div class="stack">${ticket('Equities',f.id,f.name,sectors[f.sector],f.price,S.player.shares[f.id]||0)}
+      ${panel(f.id+' price history',chart([{name:f.id,values:f.history}],{type:'price',height:'small-chart'}),{action:button('Research →','company',{id:f.id},'link')})}</div>`:empty('Listings will return with new IPOs.');
+    return top+selected+`<div class="two market-layout">${screen}${desk}</div>`;
+  }
+  if(market==='Bonds'){
+    const active=activeCredit(), b=active.find(b=>b.id===bondID)||active[0];if(b)bondID=b.id;
+    const screen=panel('Fixed income exchange',table(['Issue','Price / $1K','Coupon','YTM','Matures','Held'],active.map(x=>[
+      button(x.id,'instrument',{id:x.id},'link')+`<span class="subcell">${escape(creditName(x))}</span>`,price(E.bondPrice(S,x)),percent(x.coupon),percent(E.yieldToMaturity(S,x)),E.fiscal(x.end),S.player.bonds[x.id]||0,
+    ])),{subtitle:'Monthly coupon · credit-sensitive mark to market'});
+    const desk=b?`<div class="stack">${ticket('Bonds',b.id,creditName(b),b.program,E.bondPrice(S,b),S.player.bonds[b.id]||0)}
+      ${panel('Issue terms',kv([['Face value','$1,000'],['Monthly coupon',price(b.coupon*1000/12)],['Maturity',E.fiscal(b.end)],['Default recovery',b.issuer?percent(b.recovery,0):'Treasury']]),{wrapped:true})}</div>`:empty('Awaiting new issues.');
+    return top+selected+`<div class="two market-layout">${screen}${desk}</div>`;
+  }
+  if(market==='FX'){
+    const rows=[['EU','EUR/USD','Euro'],['JP','JPY/USD','Japanese yen']];
+    const [id,pair,name]=rows.find(r=>r[0]===fxID);
+    const m=S.macro[id];
+    const pairs=panel('FX spot',table(['Pair','USD / unit','Monthly move','Policy rate','Units held'],rows.map(([k,code,label])=>[
+      button(code,'instrument',{id:k},'link')+`<span class="subcell">${label}</span>`,price(S.macro[k].fx),chg(S.macro[k].fx/S.macro[k].prevFX-1),percent(S.macro[k].rate),number(S.player.fx[k]||0,0),
+    ])),{subtitle:'Cash conversion at spot · dollar account'});
+    const history=panel(pair+' history',chart([{name:pair,values:S.timeline.map(t=>t.macro[id].fx)}],{type:'price'}),{action:rangeBtns()});
+    return top+selected+`<div class="two market-layout"><div class="stack">${pairs}${history}</div>${ticket('FX',id,name,pair,m.fx,S.player.fx[id]||0)}</div>`;
+  }
+  if(!['WSE','WTI','EUR','JPY'].includes(derivativeAsset)&&E.cf(S,derivativeAsset)?.status!=='Listed')derivativeAsset='WSE';
+  const underlying=[['WSE','WSE 1000 Index'],['WTI','WTI crude'],['EUR','EUR/USD'],['JPY','JPY/USD'],...E.live(S).map(f=>[f.id,f.id+' · '+f.name])];
+  const dForm=panel('Derivatives ticket',`<form id="derivative-form"><div class="fields">
+    ${field('derivative-asset','UNDERLYING',select('derivative-asset',underlying,derivativeAsset),true)}
+    ${field('derivative-kind','CONTRACT',select('derivative-kind',['Call','Put','Future'],derivativeKind))}
+    ${field('derivative-side','DIRECTION',select('derivative-side',['Long','Short'],'Long'))}
+    ${field('derivative-tenor','EXPIRY',select('derivative-tenor',[[1,'1 month'],[3,'3 months'],[6,'6 months'],[12,'12 months']],3))}
+    ${field('derivative-strike','STRIKE / SPOT',select('derivative-strike',[[.9,'90%'],[1,'100%'],[1.1,'110%']],1))}
+    ${field('derivative-qty','CONTRACTS',inp('derivative-qty',1,1,10000),true)}
+    </div><div id="derivative-preview" class="ticket-quote" aria-live="polite"></div>
+    <button type="submit" class="primary btn-wide" id="derivative-submit">Open position</button></form>`,{wrapped:true});
+  const note=panel('Contract rules',`<div class="help"><strong>Options.</strong> Long calls and puts pay a premium up front and settle in cash at expiry. Closing early realizes the current bid.</div><br>
+    <div class="help"><strong>Futures.</strong> Long or short exposure with 19% initial and 11.5% maintenance margin. Losses can consume available cash. The clearing broker liquidates if maintenance cannot be met, with recourse limited to your account balance.</div>`,{wrapped:true});
+  return top+selected+`<div class="two market-layout"><div class="stack">${derivativeBook()}${note}</div>${dForm}</div>`;
+}
+function derivativeArgs(){
+  const kind=$('derivative-kind').value;
+  return [kind,$('derivative-asset').value,kind==='Future'?$('derivative-side').value:'Long',Number($('derivative-tenor').value),kind==='Future'?1:Number($('derivative-strike').value),Number($('derivative-qty').value)];
+}
+function updateDerivative(){
+  if(!$('derivative-form'))return;
+  const args=derivativeArgs(), future=args[0]==='Future';
+  $('derivative-side').disabled=!future;$('derivative-strike').disabled=future;
+  const out=$('derivative-preview'), submit=$('derivative-submit');
+  try{
+    const {d,cost,notional,fee}=E.derivativeQuote(S,...args);
+    out.innerHTML=kv([['Underlying',price(E.underlying(S,d.asset))],[future?'Delivery mark':'Strike',price(future?d.last:d.strike)],
+      ['Notional',dollar(notional)],[future?'Initial margin':'Option premium',dollar(d.margin+d.paid)],['Total debit',dollar(cost)],
+      ['Clearing fee',number(fee)+' USD']]);
+    submit.disabled=cost>S.player.cash;
+  }catch(error){out.textContent=error.message;submit.disabled=true;}
+}
+function derivativeBook(){
+  return panel('Open derivative contracts',table(['Contract','Expiry','Mark','P/L','Value / margin','Action'],S.player.derivatives.map(d=>{
+    const mark=E.derivativeMark(S,d), v=d.kind==='Future'?d.margin:mark*d.mult*d.qty;
+    const pnl=d.kind==='Future'?d.variation:v-d.paid;
+    return [`${escape(d.asset)} · ${d.side} ${d.kind}<span class="subcell">${number(d.qty,0)} × ${number(d.mult,0)}${d.kind==='Future'?'':' · '+price(d.strike)}</span>`,E.fiscal(d.end),price(mark),
+      `<span class="${color(pnl)}">${dollar(pnl)}</span>`,dollar(v),button('Close','derivative-close',{id:d.id},'small')];
+  }),'No derivatives are open.'),{subtitle:'USD mark to market · future P/L from monthly variation'});
+}
+function portfolio(){
+  const info=E.positions(S), nav=E.worth(S);
+  const weights=panel('Asset allocation',Object.entries(info).map(([k,v])=>`<div class="goal"><div class="flex-spread"><b>${k}</b><span class="mono">${short(v)} &nbsp; ${percent(v/Math.max(1,nav),1)}</span></div><div class="progress"><span style="width:${Math.max(0,v)/Math.max(1,nav)*100}%"></span></div></div>`).join(''),{wrapped:true});
+  const list=[];
+  for(const [id,qty] of Object.entries(S.player.shares)){const f=E.cf(S,id);list.push([rowFirm(f),'Equity',number(qty,0),price(f.price),dollar(f.price*qty)]);}
+  for(const [id,qty] of Object.entries(S.player.bonds)){const b=S.credit.find(b=>b.id===id), mark=E.bondPrice(S,b);list.push([escape(id),'Bond',number(qty,0),price(mark),dollar(mark*qty)]);}
+  for(const [id,qty] of Object.entries(S.player.fx)){const mark=S.macro[id].fx;list.push([id==='EU'?'EUR':'JPY','FX spot',number(qty,0),price(mark),dollar(mark*qty)]);}
+  const holding=panel('Settled market holdings',table(['Instrument','Asset class','Units','Mark','Market value'],list),{action:link('Trade →','Markets')});
+  const orders=panel('Order blotter',table(['Order','Size','Limit','Good through','Status',''],[...S.orders].reverse().slice(0,26).map(o=>[
+    `#${o.id} · ${o.side} ${escape(o.asset)}`,number(o.qty,0),price(o.limit),E.fiscal(o.end),statusTag(o.status),o.status==='Open'?button('Cancel','cancel-order',{id:o.id},'small'):'—',
+  ]),'No working or recent limit orders.'),{extra:'section-gap'});
+  const ledger=panel('Activity ledger',table(['Date','Activity','Cash movement'],S.ledger.slice(0,35).map(a=>[E.fiscal(a.month),escape(a.title),`<span class="${color(a.amount)}">${a.amount?dollar(a.amount):'—'}</span>`]),'Your trades and business decisions will appear here.'));
+  return title('BALANCE SHEET','Portfolio','Manage holdings, working orders and cash across your desks.')+
+    metrics(['Net worth',short(nav),'All assets at current marks'],['Cash',short(info.Cash),'Available to deploy'],['Market assets',short(info.Equities+info.Bonds+info.FX+info.Derivatives),'Liquid and margined positions'],['Peak net worth',short(S.player.record.peak),'End-of-month high'])+
+    `<div class="two">${holding}${weights}</div><div class="section-gap">${derivativeBook()}</div>`+orders+ledger;
+}
+function companyPage(){
+  let f=E.cf(S,research)||E.live(S)[0];
+  if(!f)return empty('No company selected.');
+  const mark=E.fairValue(S,f), caps=f.price*f.shares, enterprise=caps+f.debt-f.cash, current=f.last;
+  const heading=title('EQUITY RESEARCH',f.name,`${f.id} · ${sectors[f.sector]} · ${regions[f.region]}`,statusTag(f.status));
+  const options=[...S.firms].sort((a,b)=>a.id.localeCompare(b.id)).map(x=>[x.id,`${x.id} · ${x.name}`]);
+  const switcher=`<div class="controls section-gap">${select('research-firm',options,f.id)}${f.status==='Listed'?button('Trade '+f.id,'trade-company',{id:f.id},'outline'):''}</div>`;
+  const summary=metrics(['Last price',price(f.price),`${metricSign(monthly(f))} monthly move`],['Market cap',short(caps),`${number(f.shares,0)} shares`],
+    ['Model fair value',price(mark),f.price>0?`${metricSign(mark/f.price-1)} vs. last`:'—'],['Enterprise value',short(enterprise),`EV / EBITDA ${stat(enterprise,current.ebitda*12)}`]);
+  const history=panel('Price history',chart([{name:f.id,values:f.history}],{type:'price'}),{action:rangeBtns()});
+  const balance=panel('Financial statements',kv([['Revenue run rate',short(f.rev)],['EBITDA run rate',short(current.ebitda*12)],['Last month net income',short(current.net)],
+    ['Cash & equivalents',short(f.cash)],['Operating assets',short(f.plant+f.wc+f.goodwill)],['Debt',short(f.debt)],['Book equity',short(f.book)],
+    ['Debt / EBITDA',stat(f.debt,current.ebitda*12)],['Interest coverage',stat(current.ebitda-current.da,current.interest)],['Indicative credit spread',percent(E.creditRisk(S,f))]]),{wrapped:true});
+  const reports=panel('Quarterly filings',table(['Filed','Revenue','EBITDA','EBIT','Net income','Op. cash flow','Capex','Debt'],[...f.reports].reverse().slice(0,12).map(q=>[
+    E.fiscal(q.month),short(q.rev),short(q.ebitda),short(q.ebitda-q.da),short(q.net),short(q.cfo),short(q.capex),short(q.debt),
+  ]),'First report arrives after three months.'),{subtitle:'Actual results from monthly operating and cash-flow ledgers',extra:'section-gap'});
+  const report=f.coverage;
+  const coverage=panel('Publish a rating',f.status==='Listed'?`<div class="caption">${report?`Last call: <b>${escape(report.view)}</b> on ${E.fiscal(report.month)}${report.assessed?' · Relative return '+signed(report.relative):' · Pending 3M assessment'}.`:'Your rating is assessed against the index after three months.'}</div>
+    <form id="research-form" data-id="${escape(f.id)}"><div class="row section-gap" style="margin-top:10px">${select('rating',['Outperform','Neutral','Underperform'],'Outperform')}<button class="primary" type="submit">Publish rating</button></div></form>`:empty('The issuer is outside the public exchange.'),{wrapped:true});
+  const campaigns=S.campaigns.filter(c=>c.target===f.id).slice(0,5);
+  const governance=f.status==='Listed'?panel('Shareholder governance',kv([['Your voting stake',percent(E.ownership(S,f.id),3)],['Minimum stake',percent(S.player.rep>=50?.025:.05)],['Public float',number(E.publicFloat(S,f),0)]])+
+    (campaigns.length?table(['Proposal','Vote date','Status'],campaigns.map(c=>[escape(c.policy),E.fiscal(c.end),statusTag(c.status)])):''),
+    {wrapped:true,action:button('File a proposal','campaign-dialog',{id:f.id},'small'),subtitle:'Vote after a two-month proxy period'}):'';
+  return heading+switcher+summary+`<div class="two">${history}${balance}</div>`+reports+`<div class="two even">${coverage}${governance}</div>`;
+}
+function economy(){
+  const macro=S.macro[region];
+  const tabs=group(Object.entries(regions),'region',region,true);
+  const header=title('ECONOMICS','Macro Dashboard','Compare regional policy settings, asset prices and current market catalysts.',tag(S.cycle,S.risk>.45?'amber':'up'));
+  const stats=metrics(['Policy rate',percent(macro.rate),regions[region]],['Inflation',percent(macro.inflation),'Annualized CPI'],['Real GDP growth',percent(macro.gdp),'Annualized growth'],['Unemployment',percent(macro.unemployment),'Share of labor force']);
+  const history=panel(regions[region]+' · rates and activity',chart([{name:'Policy rate',values:S.timeline.map(t=>t.macro[region].rate)},{name:'Inflation',values:S.timeline.map(t=>t.macro[region].inflation)},{name:'GDP growth',values:S.timeline.map(t=>t.macro[region].gdp)}],{type:'percent'}),{action:rangeBtns()});
+  const credit=panel('Credit conditions',chart([{name:'System credit spread',values:S.timeline.map(t=>t.spread)}],{type:'percent'}),{subtitle:`${number(S.spread*10000,0)} bp above policy reference`});
+  const news=panel('News desk',feed(S.news.filter(n=>newsFilter==='All'||n.tag===newsFilter).slice(0,30),true),
+    {action:select('news-filter',['All','MACRO','RATES','CREDIT','COMPANIES','DEALS','STREET','PRIVATE','FUND','CAREER','GOVERNANCE','SYSTEM'],newsFilter)});
+  return header+tabs+stats+`<div class="two">${history}${credit}</div>`+news;
+}
+function banking(){
+  const p=S.player, open=S.opportunities.filter(o=>o.status==='Open'), mandates=S.mandates.filter(d=>!d.result), track=S.mandates.filter(d=>d.result);
+  const market=panel('Origination book',table(['Client','Assignment','Deal value','Fee pool','Pitch by','Pitch'],open.map(o=>{
+    const f=E.cf(S,o.target);
+    return [rowFirm(f),`${escape(o.kind)}${o.buyer?`<span class="subcell">Buyer ${escape(o.buyer)}</span>`:''}`,short(o.value),short(o.fee),E.fiscal(o.end),button('Review pitch','pitch-dialog',{id:o.id},'small')];
+  }),'No open requests. Advance a month for new assignments.'),{subtitle:'Competing franchises can win open mandates'});
+  const pipeline=panel('Execution pipeline',table(['Mandate','Next stage','Readiness','Deadline','Action'],mandates.map(d=>[
+    rowFirm(E.cf(S,d.target))+`<span class="subcell">${escape(d.kind)}${d.buyer?' · '+escape(d.buyer):''}</span>`,
+    ['Valuation & structure','Due diligence','Negotiation & close'][d.stage],d.ready>S.month?tag(E.fiscal(d.ready)):tag('Ready','up'),E.fiscal(d.deadline),
+    `<div class="panel-actions">${availability(d.ready<=S.month,button('Execute','execute-dialog',{id:d.id},'small'))}${S.player.rank>=2?button(d.delegated?'Delegated':'Delegate','delegate-dialog',{id:d.id},'small quiet'):''}</div>`,
+  ]),'Win a pitch to start your first engagement.'),{subtitle:'A separate simulated month for each stage'});
+  const closed=panel('Transaction record',table(['Date','Client','Assignment','Result','Bonus'],track.slice(0,30).map(d=>[
+    E.fiscal(d.completion),compactFirm(E.cf(S,d.target)),escape(d.kind),statusTag(d.result),dollar(d.bonus),
+  ]),'Your completed or expired engagements will appear here.'));
+  return title('ADVISORY & CAPITAL RAISING','Investment Banking','Win mandates and manage execution through valuation, diligence and closing.')+
+    metrics(['Work capacity',`${p.energy}/100`,'Replenishes next month'],['Origination book',open.length,'Open to pitches'],['Active pipeline',mandates.length,'Maximum 5 concurrent'],['Career closings',p.closed,'Counts toward promotion'])+
+    `<div class="stack">${market}${pipeline}${closed}</div>`;
+}
+function privateEquity(){
+  const p=S.player, targets=S.firms.filter(f=>f.status==='Private').sort((a,b)=>a.price*a.shares-b.price*b.shares);
+  const val=S.buyouts.reduce((v,d)=>v+E.peValue(S,d)*d.stake,0), cost=S.buyouts.reduce((v,d)=>v+d.basis,0);
+  const offers=panel('Buyout opportunities',table(['Target','Sector','Entry EV','Check at 50% debt','Action'],targets.map(f=>{
+    const t=E.peTerms(S,f.id,.50);
+    return [rowFirm(f),sectors[f.sector],short(t.price),dollar(t.equity+t.fee),button('Underwrite','pe-dialog',{id:f.id},'small')];
+  }),'Private company supply replenishes over time.'),{subtitle:'10% sponsor equity share · choose debt funding at underwriting'});
+  const book=panel('Sponsor portfolio',table(['Portfolio company','Months held','Debt / EBITDA','Your equity','MOIC','IRR','Action'],S.buyouts.map(d=>{
+    const equity=E.peValue(S,d)*d.stake, r=E.irr(S,d,equity);
+    return [rowFirm(E.cf(S,d.target)),S.month-d.month,stat(d.debt,d.ebitda),dollar(equity),stat(equity,d.basis),r===null?'—':percent(r),
+      `<div class="panel-actions">${button('Operate','pe-operate',{id:d.id},'small')}${button('Exit','pe-exit-dialog',{id:d.id},'small')}</div>`];
+  }),'Your acquisitions and operating plans will appear here.'),{subtitle:'Marks reflect earnings, refinancing conditions and net debt'});
+  const exits=panel('Realized investments',table(['Date','Target','Exit route','Invested','Proceeds','MOIC','IRR'],S.exits.slice(0,22).map(d=>[
+    E.fiscal(d.month),compactFirm(E.cf(S,d.target)),escape(d.route),dollar(d.basis),dollar(d.value),stat(d.value,d.basis),d.irr===null?'—':percent(d.irr),
+  ])));
+  return title('SPONSOR DESK','Private Equity','Underwrite leveraged buyouts, operate portfolio companies and time your exits.',
+    p.rank>=1||p.rep>=23?tag('ACCESS GRANTED','up'):tag('ASSOCIATE OR 23 REP','amber'))+
+    metrics(['Portfolio equity',short(val),'Current sponsor marks'],['Contributed capital',short(cost),'Checks and follow-ons'],['Open companies',S.buyouts.length,'Maximum 8 active'],['Realized exits',S.exits.length,'Includes restructurings'])+
+    `<div class="stack">${book}${offers}${exits}</div>`;
+}
+function funds(){
+  const f=S.fund;
+  const header=title('ALLOCATOR DESK','Asset Management','Build a track record, set risk exposures and compete for investor capital.');
+  if(!f)return header+`<div class="two"><div class="stack">${panel('Launch a fund',
+    `<p>Commit $100,000 as seed capital and pay $10,000 in setup costs. Outside LPs fund the rest of the initial $4M AUM.</p>
+    ${kv([['Minimum reputation','25'],['Your reputation',S.player.rep],['Minimum work capacity','32']])}
+    <form id="launch-form"><div class="fields">${field('launch-strategy','INVESTMENT STYLE',select('launch-strategy',styles,'Balanced'),true)}</div><button type="submit" class="primary">Launch fund</button></form>`,{wrapped:true})}</div>
+    ${panel('Fund economics','<div class="help">Earn a share of a 1.2% annual management fee and a 15% incentive fee above the annual high-water mark. Investor flows respond to relative returns and competition. Your own subscribed units share the same returns as outside LPs.</div>',{wrapped:true})}</div>`;
+  const m=metrics(['Fund AUM',short(f.aum),`Net flows ${short(f.flows)}`],['Net fund return',chg(f.unitPrice-1),f.strategy],
+    ['Benchmark return',chg(f.index-1),`Relative ${signed(f.unitPrice/f.index-1)}`],['Your stake',short(f.units*f.unitPrice),`${percent(f.units/f.totalUnits)} of units`]);
+  const perf=panel('Assets under management',chart([{name:'Fund AUM',values:f.history}]),{action:rangeBtns()});
+  const allocations=panel('Investment mandate',`<form id="allocation-form"><div class="fields">
+    ${field('fund-strategy','STYLE',select('fund-strategy',styles,f.strategy),true)}
+    ${field('fund-equity','EQUITY %',inp('fund-equity',f.allocation,0,100))}
+    ${field('fund-hedge','INDEX HEDGE %',inp('fund-hedge',f.hedge,0,50))}
+    </div><p class="caption">The uninvested allocation earns the US policy rate. A short index hedge offsets part of equity market exposure.</p><button type="submit" class="primary">Update allocation</button></form>
+    <div class="list-row"><span>Current equity basket</span><span class="mono">${f.ids.map(escape).join(' · ')||'Cash'}</span></div>`,{wrapped:true});
+  const income=panel('Fund economics',kv([['Unit NAV',price(f.unitPrice)],['High-water mark',price(f.hwm)],['Management fees to date',short(f.fees)],
+    ['Incentive fees to date',short(f.carried)],['Latest net flow',short(f.flowHistory.at(-1))],['Your unit balance',number(f.units,0)]]),{wrapped:true});
+  const sub=panel('Personal capital',`<form id="stake-form"><div class="fields">${field('stake-verb','DIRECTION',select('stake-verb',['Subscribe','Redeem'],'Subscribe'))}${field('stake-amount','USD',inp('stake-amount',10000,1000))}</div><button type="submit" class="outline">Move capital</button></form>`,{wrapped:true});
+  return header+m+`<div class="two">${perf}${allocations}</div><div class="two even">${income}${sub}</div>`;
+}
+function rivals(){
+  const firms=S.rivals.slice().sort((a,b)=>b.return-a.return);
+  const ladder=panel('Institutional leaderboard',table(['Franchise','Style','NAV','Since inception','Mandates won','Buyouts','Latest move'],firms.map((r,i)=>[
+    `<strong>${i+1}. ${escape(r.name)}</strong>`,tag(r.style,'blue'),short(r.nav),chg(r.return),r.mandates,r.acquisitions,escape(r.last),
+  ])),{subtitle:'Autonomous decisions driven by market conditions and strategy',extra:'section-gap'});
+  const holdings=panel('Position disclosures',table(['Institution','Top equities','Cash','Private deals','Advisory fees'],firms.map(r=>{
+    const names=Object.entries(r.h).sort(([a,n],[b,m])=>E.cf(S,b).price*m-E.cf(S,a).price*n).slice(0,5).map(([id])=>id);
+    return [escape(r.name),names.join(' · ')||'—',short(r.cash),(r.sponsors||[]).map(d=>escape(d.id)).join(' · ')||'—',short(r.fees)];
+  })),{extra:'section-gap'});
+  return title('THE STREET','Competitors','Monitor four institutions with distinct stock selection and deal strategies.')+ladder+holdings+panel('Competitive activity',feed(S.news.filter(n=>n.tag==='STREET').slice(0,18),true));
+}
+function goals(){
+  return [['First fill',S.player.record.orders,1,'Execute a market or derivatives trade.'],
+    ['Rainmaker',S.player.closed,6,'Close six advisory or financing mandates.'],
+    ['Sponsor record',S.player.record.exits,3,'Realize three private equity investments.'],
+    ['Institutional scale',S.fund?.aum||0,25000000,'Reach $25M in fund AUM.'],
+    ['Board influence',S.player.record.boardWins,2,'Win two proxy votes.'],
+    ['Empire builder',S.player.record.peak,10000000,'Reach a $10M end-of-month net worth.']];
+}
+function career(){
+  const p=S.player, next=prompts[p.rank];
+  const ladder=panel('Career ladder',table(['Rank','Monthly salary','Status'],ranks.map((r,i)=>[r,dollar(salaries[i]),i===p.rank?tag('CURRENT','up'):i<p.rank?tag('COMPLETED'):tag('LOCKED')])),
+    {action:next?button('Request promotion','promote',{},'small'):tag('FOUNDER','up')});
+  const target=next?panel('Promotion criteria',kv([['Experience',p.xp+' / '+next[0]],['Reputation',p.rep+' / '+next[1]],['Closed deals',p.closed+' / '+next[2]]]),{wrapped:true}):panel('Founder',empty('You have reached the top of the career ladder.'));
+  const training=panel('Professional development',`<p class="caption">One training session per month. Sessions cost 20 work capacity and $1,000. A specialty requires 12 points in its track.</p>`+
+    Object.entries(p.tracks).map(([t,n])=>`<div class="list-row"><span><b>${t}</b> · ${n} pts${p.specialty===t?' · Active':''}</span><div class="panel-actions">${button('Train','train',{track:t},'small')}${button('Specialize','specialize',{track:t},'small')}</div></div>`).join(''),{wrapped:true});
+  const achievements=panel('Milestones',goals().map(([name,have,want,tip])=>`<div class="goal"><div class="flex-spread"><b>${name}</b>${have>=want?tag('COMPLETE','up'):`<span class="mono">${compact.format(have)} / ${compact.format(want)}</span>`}</div><small>${tip}</small><div class="progress"><span style="width:${Math.min(100,have/want*100)}%"></span></div></div>`).join(''),{wrapped:true});
+  return title('PROFESSIONAL DEVELOPMENT','Career','Build expertise, maintain your reputation and earn promotion.')+
+    metrics(['Rank',ranks[p.rank],p.specialty+' specialty'],['Experience',p.xp+' XP','Training and transaction work'],['Reputation',p.rep+'/100','Mandates, ratings and exits'],['Monthly salary',short(salaries[p.rank]),'$3,800 monthly living costs'])+
+    `<div class="two even"><div class="stack">${ladder}${target}</div><div class="stack">${training}${achievements}</div></div>`;
+}
+function readSlot(slot){
+  try{const raw=localStorage.getItem(STORE+'.'+slot);return raw?{raw,state:E.decode(raw)}:null;}catch{return {invalid:true};}
+}
+function saves(){
+  const slots=['auto','previous','slot1','slot2','slot3'];
+  const labels={auto:'Current autosave',previous:'Recovery snapshot',slot1:'Manual slot 1',slot2:'Manual slot 2',slot3:'Manual slot 3'};
+  const body=slots.map(slot=>{
+    const data=readSlot(slot);
+    return `<div class="save-row"><div><b>${labels[slot]}</b><small>${data?.state?`${E.fiscal(data.state.month)} · ${scenarios[data.state.scenario][0]} · ${short(E.worth(data.state))}`:data?.invalid?'Unavailable or invalid':'Empty'}</small></div>
+      <div class="panel-actions">${slot.startsWith('slot')?button(data?'Overwrite':'Save here','save-slot',{slot},'small'):''}
+      ${data?.state?button('Load','load-slot',{slot},'small')+button('Export','export-slot',{slot},'small'):''}</div></div>`;
+  }).join('');
+  const summary=panel('Save slots',body,{wrapped:true,subtitle:storageNotice||'Autosave activates after your first action'});
+  const portable=panel('Portable game files',`<p>Export a JSON backup to move a run between browsers or computers. Import a V5 backup or a V4 JSON export.</p>
+    <div class="row">${button('Export current game','export',{},'primary')}${button('Import JSON','import',{},'outline')}</div>`,{wrapped:true});
+  const fresh=panel('Start a scenario',`<p class="caption">Choose a scenario and seed after safeguarding your current run. Using the same seed and decisions reproduces the same game.</p>
+    ${button('New game','new-dialog',{},'outline')}`,{wrapped:true});
+  return title('GAME DATA','Save Manager','Store complete runs and move saves between devices.')+`<div class="two"><div class="stack">${summary}</div><div class="stack">${portable}${fresh}</div></div>`;
+}
+function guide(){
+  const chapters=[
+    ['First three months','Buy a small equity position or a Treasury, publish a company rating and pitch a banking mandate. Advance the calendar to see new prices, filings and pipeline stages. Three months complete a quarter. Shift + N advances one month.'],
+    ['What moves marks?','Regional demand and inflation drive sector sales, margin pressure and central bank decisions. Credit spreads affect both bond pricing and leveraged businesses. Actual operating cash flow funds dividends, capex and debt repayment. Model fair value uses a risk-adjusted sector multiple and net debt.'],
+    ['Markets and hedging','Stocks settle in USD. FX spot is quoted in dollars per unit of foreign currency. Bonds pay monthly coupons and settle at face or at recovery after a default. Long options have defined premium risk. Futures use monthly variation margin and can consume the cash balance.'],
+    ['Closing a deal','Pitch Standard or Premium, then take three separate stages. Deep diligence raises the chance of closing at the expense of work capacity. M&A combines balance sheets and cashes target holders out. Debt mandates create an exchange-traded issue. IPOs list businesses from the private-company pipeline. Vice Presidents and above can delegate stages, using capacity and a personal retainer each month.'],
+    ['Sponsors and LPs','Sponsor checks trade off available cash and leverage risk. Operating programs can grow sales, lift margins or pay down debt. A strategic sale unlocks after six months. An IPO exit requires 18 months and a viable financing window. Fund flows react to returns after fees, reputation and rivals.'],
+    ['Career and specializations','Advance through the ladder using XP, reputation and closed deals. Banking specialization reduces execution effort and improves origination. Research reduces coverage costs. Investing reduces operating work on buyouts. Founders rely on investments, fees and closing income for living expenses.'],
+    ['Shareholder governance','Accumulate a 5% stake or a 2.5% stake with reputation of at least 50. Propose a special dividend, repurchase, debt reduction or reinvestment. Keep the shares through the vote. Financing headroom and macro conditions influence approval.'],
+    ['Preserving a run','The current game is saved in this browser after each action when storage is available. Manual slots are independent. Keep JSON exports for portability. When importing a V4 file, cash, equities, age of the run and career progress transfer. V4 bonds, private holdings and fund stakes are settled to cash, and mandates reset.'],
+  ];
+  return title('REFERENCE','Field Guide','Rules and practical starting points for an open-ended run.')+
+    `<div class="stack">${chapters.map(([q,a])=>panel(q,`<p>${escape(a)}</p>`,{wrapped:true})).join('')}</div>`;
+}
+const views={Overview:overview,Markets:marketPage,Portfolio:portfolio,Research:companyPage,Economy:economy,Banking:banking,
+  'Private Equity':privateEquity,Funds:funds,Rivals:rivals,Career:career,Saves:saves,Guide:guide};
+function render({focus=false}={}){
+  const id=++renderId;
+  charts=[];
+  $('session-date').textContent=E.fiscal(S.month);
+  $('session-status').textContent=scenarios[S.scenario][0]+' · Paused';
+  $('footer-state').textContent=storageNotice||'OFFLINE SIMULATION';
+  $('profile').innerHTML=`<div class="profile"><div class="avatar" aria-hidden="true">${ranks[S.player.rank].split(' ').map(x=>x[0]).join('')}</div><div><b>${ranks[S.player.rank]}</b><small>${S.player.rep} reputation · ${S.player.energy} capacity</small></div></div>`;
+  $('navigation').innerHTML=nav.map(([section,links])=>`<span class="nav-label">${section}</span>`+links.map(([key,icon,label])=>
+    `<button type="button" class="nav-btn ${page===key?'active':''}" data-do="route" data-page="${key}" aria-label="${label}"${page===key?' aria-current="page"':''} title="${label}"><span class="nav-icon" aria-hidden="true">${icon}</span><span class="nav-copy">${label}</span></button>`).join('')).join('');
+  $('tape').innerHTML=marketTape();
+  $('workspace').innerHTML=views[page]();
+  updateTrade();updateDerivative();
+  if(focus){window.scrollTo(0,0);$('workspace').focus({preventScroll:true});}
+  requestAnimationFrame(()=>{if(id===renderId)charts.forEach(paint);});
+}
+function route(next){
+  if(!accessiblePageNames.includes(next))return;
+  page=next;render({focus:true});
+}
+function after(message='Changes recorded.'){
+  autoSave();render();if(message)notify(message);
+}
+function openDialog(titleText,html,confirmText,fn,style='primary'){
+  const d=$('dialog');
+  d.innerHTML=`<form id="confirm-form" method="dialog"><div class="panel-head"><h2 id="dialog-title">${escape(titleText)}</h2>${button('Close','dismiss',{},'small quiet')}</div><div class="dialog-body">${html}</div>
+    <div class="dialog-foot">${button('Cancel','dismiss',{},'outline')}<button type="submit" class="${style}" id="confirm-button">${escape(confirmText)}</button></div></form>`;
+  d.setAttribute('aria-labelledby','dialog-title');
+  confirmation=fn;
+  if(!d.open)d.showModal();
+}
+function quotePE(id){
+  const field=$('pe-leverage');if(!field)return;
+  try{
+    const t=E.peTerms(S,id,Number(field.value)), enabled=S.player.rank>=1||S.player.rep>=23;
+    $('pe-quote').innerHTML=kv([['Enterprise value',dollar(t.price)],['Entry multiple',stat(t.price,t.ebitda)],['Acquisition debt',dollar(t.debt)],
+      ['Blended debt cost',percent(t.coupon)],['Your check incl. fees',dollar(t.equity+t.fee)],['Cash available',dollar(S.player.cash)]])+
+      (!enabled?'<p class="amber caption">Reach Associate or 23 reputation to invest.</p>':'');
+    $('confirm-button').disabled=!enabled||t.equity+t.fee>S.player.cash||S.player.energy<28;
+  }catch(error){$('pe-quote').textContent=error.message;$('confirm-button').disabled=true;}
+}
+function updateScenario(){
+  const option=$('scenario');if(!option)return;
+  $('scenario-summary').textContent=scenarios[option.value][1];
+}
+function peOperation(id){
+  const d=S.buyouts.find(x=>x.id===id);
+  openDialog('Operate '+d.target,`<p class="caption">Each program requires work capacity and a follow-on equity check. The cap table tracks your entire capital contribution.</p>
+    ${field('pe-plan','OPERATING PROGRAM',select('pe-plan',[['Growth','Sales expansion'],['Efficiency','Operational efficiency'],['Deleverage','Pay down debt']],'Growth'))}<div id="pe-operating-quote"></div>`,'Execute plan',()=>{
+      E.improvePE(S,id,$('pe-plan').value);return 'Operating plan executed.';
+    });
+  updatePEOperating();
+  function updatePEOperating(){
+    if(!$('pe-plan'))return;
+    const plan=$('pe-plan').value;
+    const cost=(plan==='Growth'?d.price*.045:plan==='Efficiency'?d.price*.035:Math.min(d.debt,d.price*.025))*d.stake;
+    $('pe-operating-quote').innerHTML=kv([['Your equity check',dollar(cost)],['Growth uplift',percent(d.growth)],['Margin uplift',percent(d.efficiency)],['Current debt',dollar(d.debt)]]);
+  }
+  $('pe-plan').addEventListener('change',updatePEOperating);
+}
+function download(raw,suffix=''){
+  const uri=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  const a=document.createElement('a');a.href=uri;a.download=`WSE-V5-${E.fiscal(S.month)}${suffix}.json`;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(uri),1500);
+}
+function manualSave(slot){
+  localStorage.setItem(STORE+'.'+slot,E.encode(S));return 'Manual slot saved.';
+}
+function loadState(state){
+  S=state;symbol=E.live(S)[0]?.id||'NOVA';research=symbol;page='Overview';schemaVersion++;
+}
+const actions={
+  route:d=>route(d.page),
+  advance:d=>{E.advance(S,Number(d.n));after(Number(d.n)===1?null:'Calendar advanced three months.');},
+  range:d=>{range=Number(d.value);render();},
+  market:d=>{market=d.value;render();},
+  region:d=>{region=d.value;render();},
+  company:d=>{research=d.id;route('Research');},
+  instrument:d=>{if(market==='Equities')symbol=d.id;else if(market==='Bonds')bondID=d.id;else fxID=d.id;render();},
+  'trade-company':d=>{symbol=d.id;market='Equities';route('Markets');},
+  'cancel-order':d=>{E.cancelOrder(S,Number(d.id));after('Limit order cancelled.');},
+  'derivative-close':d=>{
+    const id=Number(d.id), pos=S.player.derivatives.find(x=>x.id===id);
+    openDialog('Close '+pos.asset+' position','<p>Settle at the current bid or release the posted future margin.</p>','Close position',()=>{E.closeDerivative(S,id);return 'Contract closed.';});
+  },
+  'pitch-dialog':d=>{
+    const id=Number(d.id), o=S.opportunities.find(o=>o.id===id), f=E.cf(S,o.target);
+    openDialog(o.kind+' · '+f.name,`${kv([['Client',escape(f.name)],['Acquirer',o.buyer||'—'],['Transaction size',dollar(o.value)],['Bank fee pool',dollar(o.fee)],
+      ['Execution difficulty',o.difficulty>.54?'High':'Moderate']])}<div class="fields">${field('pitch-type','PITCH APPROACH',select('pitch-type',[['Standard','Standard · 20 capacity'],['Premium','Premium · 30 capacity']],'Standard'),true)}</div>
+      <p class="caption">Premium pitches improve your chance of winning and add one diligence point.</p>`,'Submit pitch',()=>{
+        const won=E.pitch(S,id,$('pitch-type').value);return won?'You won the mandate.':'A competing franchise won the mandate.';
+      });
+  },
+  'execute-dialog':d=>{
+    const id=Number(d.id), o=S.mandates.find(o=>o.id===id);
+    openDialog(['Valuation & structure','Due diligence','Negotiation & close'][o.stage],`${kv([['Mandate',escape(o.kind+' · '+o.target)],['Diligence points',o.quality],['Deadline',E.fiscal(o.deadline)]])}
+      <div class="fields">${field('execution-mode','EXECUTION DEPTH',select('execution-mode',['Standard','Deep diligence'],'Standard'),true)}</div>
+      <div id="execution-quote" class="caption"></div>`,'Execute stage',()=>E.executeDeal(S,id,$('execution-mode').value));
+    const update=()=>{
+      const deep=$('execution-mode').value==='Deep diligence', cost=(deep?30:18)-(S.player.specialty==='Banking'?4:0);
+      const odds=E.dealOdds(S,{...o,quality:o.quality+(deep?2:1)});
+      $('execution-quote').textContent=`Uses ${cost} capacity. Estimated close probability ${percent(odds,0)} with this stage completed.`;
+      $('confirm-button').disabled=S.player.energy<cost;
+    };
+    $('execution-mode').addEventListener('change',update);update();
+  },
+  'campaign-dialog':d=>{
+    const id=d.id;
+    openDialog('Proxy campaign · '+id,`${field('campaign-policy','CAPITAL ALLOCATION PROPOSAL',select('campaign-policy',['Special dividend','Share repurchase','Debt reduction','Reinvestment'],'Debt reduction'))}
+      <div id="campaign-quote"></div><p class="caption">The board vote is two months after filing. Your stake and corporate financing headroom are checked again at the vote.</p>`,'File proposal',()=>{
+      E.startCampaign(S,id,$('campaign-policy').value);return 'Proxy proposal filed.';
+    });
+    const update=()=>{
+      const q=E.campaignQuote(S,id,$('campaign-policy').value);
+      $('campaign-quote').innerHTML=kv([['Voting stake',percent(q.stake,3)],['Required stake',percent(q.threshold)],
+        ['Current support estimate',percent(q.support,0)],['Capital deployed on approval',short(q.amount)],['Filing cost',dollar(q.cost)]]);
+      $('confirm-button').disabled=q.stake<q.threshold||q.amount<=0||q.cost>S.player.cash||S.player.energy<26;
+    };
+    $('campaign-policy').addEventListener('change',update);update();
+  },
+  'delegate-dialog':d=>{
+    const id=Number(d.id), mandate=S.mandates.find(x=>x.id===id);
+    openDialog('Execution staffing · '+mandate.target,`${field('delegation','WORK PLAN',select('delegation',[['Manual','Manual execution'],['Standard','Standard · $1,800 per stage'],['Deep diligence','Deep diligence · $3,600 per stage']],mandate.delegated||'Manual'))}
+      <p class="caption">Each month the team advances one eligible stage when you have enough cash and work capacity. Retainers are charged only when a stage runs.</p>`,'Set work plan',()=>{
+      E.setDelegation(S,id,$('delegation').value);return 'Execution staffing updated.';
+    });
+  },
+  'pe-dialog':d=>{
+    openDialog('Underwrite '+d.id,`${field('pe-leverage','ACQUISITION DEBT / EV',select('pe-leverage',[[.35,'35% · Conservative'],[.50,'50% · Base'],[.65,'65% · Aggressive']],.5))}
+      <div id="pe-quote"></div><p class="caption">The consortium funds 90% of the sponsor equity. More leverage reduces your check and increases debt service and default exposure.</p>`,'Acquire company',()=>{
+        E.acquirePE(S,d.id,Number($('pe-leverage').value));return 'Buyout funded.';
+      });
+    $('pe-leverage').addEventListener('change',()=>quotePE(d.id));quotePE(d.id);
+  },
+  'pe-operate':d=>peOperation(Number(d.id)),
+  'pe-exit-dialog':d=>{
+    const id=Number(d.id), deal=S.buyouts.find(x=>x.id===id), months=S.month-deal.month;
+    openDialog('Exit '+deal.target,`${field('pe-route','EXIT ROUTE',select('pe-route',['Strategic sale','IPO listing'],'Strategic sale'))}<div id="exit-quote"></div>`,'Close investment',()=>{
+      E.exitPE(S,id,$('pe-route').value);return 'Investment realized.';
+    });
+    const update=()=>{
+      const route=$('pe-route').value, ipo=route==='IPO listing', minimum=ipo?18:6, value=E.peExitQuote(S,deal,route), ir=E.irr(S,deal,value);
+      const gate=months<minimum?`Requires a ${minimum}-month holding period.`:ipo&&(S.spread>=.051||deal.debt/Math.max(1,deal.ebitda)>=4.8)?'IPO window restricted by leverage or credit.':'';
+      $('exit-quote').innerHTML=kv([['Current hold',months+' months'],['Projected proceeds',dollar(value)],['MOIC',stat(value,deal.basis)],['IRR',ir===null?'—':percent(ir)]])+
+        (gate?`<p class="amber caption">${gate}</p>`:'');
+      $('confirm-button').disabled=Boolean(gate)||S.player.energy<20;
+    };
+    $('pe-route').addEventListener('change',update);update();
+  },
+  promote:()=>{E.promote(S);after('Promotion approved.');},
+  train:d=>{E.train(S,d.track);after('Training completed.');},
+  specialize:d=>{E.specialize(S,d.track);after('Specialty updated.');},
+  'save-slot':d=>{
+    if(readSlot(d.slot))openDialog('Overwrite manual slot','<p>Replace the existing manual snapshot with this run.</p>','Overwrite',()=>manualSave(d.slot));
+    else after(manualSave(d.slot));
+  },
+  'load-slot':d=>{
+    const copy=readSlot(d.slot);
+    if(!copy?.state)throw Error('Save slot is unavailable.');
+    openDialog('Load saved game',`<p>Load the ${E.fiscal(copy.state.month)} snapshot into the active session. Manual slots are kept.</p>`,'Load game',()=>{loadState(copy.state);return 'Save loaded.';});
+  },
+  'new-dialog':()=>{
+    const seed=crypto.getRandomValues(new Uint32Array(1))[0];
+    openDialog('Start a new game',`<p>This replaces the active autosave. Manual snapshots are kept.</p><div class="fields">
+       ${field('scenario','SCENARIO',select('scenario',Object.entries(scenarios).map(([id,x])=>[id,x[0]]),'baseline'))}
+       ${field('new-seed','WORLD SEED',inp('new-seed',seed,0,4294967295))}</div><p class="caption" id="scenario-summary"></p>`,'Start game',()=>{
+      loadState(E.initial(Number($('new-seed').value),$('scenario').value));return 'New game started.';
+    });
+    $('scenario').addEventListener('change',updateScenario);updateScenario();
+  },
+  export:()=>download(E.encode(S)),
+  'export-slot':d=>{const slot=readSlot(d.slot);if(slot?.raw)download(slot.raw,'-'+d.slot);},
+  import:()=>{$('import-file').value='';$('import-file').click();},
+  dismiss:()=>{$('dialog').close();},
+};
+document.addEventListener('click',event=>{
+  const b=event.target.closest('[data-do]');if(!b||b.disabled)return;
+  try{actions[b.dataset.do]?.(b.dataset);}catch(error){notify(error.message,true);}
+});
+document.addEventListener('submit',event=>{
+  const form=event.target;event.preventDefault();
+  try{
+    switch(form.id){
+      case 'trade-form':{
+        const q=E.order(S,form.dataset.kind,form.dataset.asset,$('order-side').value,$('order-size').value,
+          $('order-mode')?.value==='Limit'?$('order-limit').value:null);
+        after(q?'Order filled at '+price(q.fill)+'.':'Limit order is working.');break;
+      }
+      case 'derivative-form':
+        derivativeKind=$('derivative-kind').value;derivativeAsset=$('derivative-asset').value;
+        E.openDerivative(S,...derivativeArgs());after('Contract opened.');break;
+      case 'research-form':E.publish(S,form.dataset.id,$('rating').value);after('Research published.');break;
+      case 'launch-form':E.launchFund(S,$('launch-strategy').value);after('Fund launched.');break;
+      case 'allocation-form':E.allocateFund(S,$('fund-strategy').value,$('fund-equity').value,$('fund-hedge').value);after('Fund allocation updated.');break;
+      case 'stake-form':E.fundStake(S,$('stake-verb').value,$('stake-amount').value);after('Capital transfer completed.');break;
+      case 'confirm-form':{
+        if(!confirmation)return;
+        const v=schemaVersion,msg=confirmation();$('dialog').close();after(msg);
+        if(schemaVersion!==v)$('workspace').focus();
+        break;
+      }
+    }
+  }catch(error){notify(error.message,true);}
+});
+function updateResults(){
+  if($('screen-results'))$('screen-results').innerHTML=marketRows();
+}
+document.addEventListener('input',event=>{
+  const el=event.target;
+  if(el.id==='market-search'){search=el.value;updateResults();}
+  if(el.closest('#trade-form'))updateTrade();
+  if(el.closest('#derivative-form'))updateDerivative();
+});
+document.addEventListener('change',event=>{
+  const el=event.target;
+  if(el.id==='sector-filter'){sectorFilter=el.value;updateResults();}
+  if(el.id==='market-sort'){marketSort=el.value;updateResults();}
+  if(el.id==='research-firm'){research=el.value;render();$('research-firm')?.focus();}
+  if(el.id==='news-filter'){newsFilter=el.value;render();$('news-filter')?.focus();}
+  if(el.closest('#trade-form'))updateTrade();
+  if(el.closest('#derivative-form'))updateDerivative();
+});
+$('import-file').addEventListener('change',async event=>{
+  try{
+    const file=event.target.files[0];if(!file)return;
+    if(file.size>24000000)throw Error('Save file is too large.');
+    const imported=E.decode(await file.text());
+    openDialog('Load imported save',`<p>${escape(file.name)} · ${E.fiscal(imported.month)} · ${short(E.worth(imported))}</p><p class="caption">This replaces your active autosave. Manual snapshots are kept.</p>`,'Import game',()=>{
+      loadState(imported);return 'Save imported.';
+    });
+  }catch(error){notify(error instanceof SyntaxError?'Save file is not valid JSON.':error.message,true);}
+});
+document.addEventListener('keydown',event=>{
+  if(event.shiftKey&&!event.metaKey&&!event.ctrlKey&&event.code==='KeyN'&&!event.target.closest('input,textarea,select,button,dialog')){
+    event.preventDefault();actions.advance({n:1});
+  }
+});
+let resize;
+window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>charts.forEach(paint),110);});
+render();
+})();
+</script>
+</body>
+</html>
