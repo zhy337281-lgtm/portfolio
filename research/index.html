@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+(function(){
+  const key='portfolio-analytics-consent';
+  let started=false;
+  function start(){
+    if(started)return; started=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('js',new Date());
+    window.gtag('config','G-HF6W9TFVKG',{allow_google_signals:false,allow_ad_personalization_signals:false});
+    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-HF6W9TFVKG';document.head.appendChild(s);
+  }
+  function get(){try{return localStorage.getItem(key);}catch(e){return null;}}
+  function save(v){try{localStorage.setItem(key,v);}catch(e){}}
+  if(get()==='yes')start();
+  document.addEventListener('DOMContentLoaded',function(){
+    const panel=document.createElement('div');panel.setAttribute('role','region');panel.setAttribute('aria-label','Analytics privacy settings');
+    panel.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;z-index:9999;background:#fff;color:#18263b;border:1px solid #aab4c0;border-radius:10px;padding:14px;box-shadow:0 4px 20px #0002;font:14px/1.5 system-ui,sans-serif;';
+    panel.innerHTML='<div>Optional analytics: Google Analytics measures page visits and download clicks to help improve this portfolio. It may use cookies and process device and approximate location information. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" style="color:#174c8b">Google privacy information</a>.</div><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button type="button" data-allow style="padding:7px 12px;background:#193b62;color:white;border:1px solid #193b62;border-radius:5px;cursor:pointer">Allow analytics</button><button type="button" data-deny style="padding:7px 12px;background:white;color:#18263b;border:1px solid #aab4c0;border-radius:5px;cursor:pointer">Decline</button></div>';
+    const settings=document.createElement('button');settings.type='button';settings.textContent='Analytics privacy';settings.style.cssText='display:block;margin:12px auto;padding:4px 8px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:4px;font:12px system-ui,sans-serif;cursor:pointer';
+    (document.querySelector('footer')||document.body).appendChild(settings);
+    document.body.appendChild(panel);panel.hidden=!!get();
+    settings.onclick=function(){panel.hidden=!panel.hidden;};
+    panel.querySelector('[data-allow]').onclick=function(){save('yes');panel.hidden=true;start();};
+    panel.querySelector('[data-deny]').onclick=function(){save('no');panel.hidden=true;if(started){window['ga-disable-G-HF6W9TFVKG']=true;document.cookie.split(';').forEach(function(c){const n=c.split('=')[0].trim();if(/^_ga(?:_|$)/.test(n)){document.cookie=n+'=; Max-Age=0; path=/';document.cookie=n+'=; Max-Age=0; path=/; domain=.haoyangzou.com';}});location.reload();}};
+  });
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Equity Research | Haoyang Zou</title>
